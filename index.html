@@ -15,6 +15,15 @@
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&f[]=satoshi@400,500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.1/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.1/examples/jsm/"
+  }
+}
+</script>
+<link rel="stylesheet" href="wip.css">
 </head>
 <body>
 
@@ -54,7 +63,8 @@
     <span></span><span></span><span></span>
   </button>
   <nav class="nav__links" id="nav-links">
-    <a href="#work">Work</a>
+    <a href="index.html">Home</a>
+    <a href="index.html#work">Work</a>
     <a href="visual-design.html">Visual Design</a>
     <a href="about.html">About</a>
     <a href="https://www.linkedin.com/in/adarsh-augustine-ux" target="_blank" rel="noopener">Linkedin</a>
@@ -63,23 +73,18 @@
 </header>
 
 <section class="hero">
-  <div class="hero__cluster">
-    <div class="hero-photo-wrap hero-photo-wrap--far-left">
-      <img class="hero__photo hero__photo--far-left" src="assets/hero-photo-far-left.png" alt="Illustration of Adarsh lying in a field of grass with a butterfly on his nose">
-    </div>
-    <div class="hero-photo-wrap hero-photo-wrap--left">
-      <img class="hero__photo hero__photo--left" src="assets/photo-ramen2.png" alt="">
-    </div>
-    <div class="hero-photo-wrap hero-photo-wrap--center">
-      <img class="hero__photo hero__photo--center" src="assets/hero-desk-v2.png" alt="Illustration of Adarsh at his desk, illustrating and designing">
-    </div>
-    <div class="hero-photo-wrap hero-photo-wrap--right">
-      <img class="hero__photo hero__photo--right" src="assets/photo-ramen2.png" alt="">
-    </div>
-    <div class="hero-photo-wrap hero-photo-wrap--far-right">
-      <img class="hero__photo hero__photo--far-right" src="assets/hero-photo-far-right.png" alt="Illustration of Adarsh catching a snowflake in winter">
-    </div>
+  <div class="hero3d-wrap">
+    <div class="hero3d" id="hero3d" role="img" aria-label="Interactive 3D illustration of Adarsh at his desk, illustrating and designing. The laptop, journal, folder, phone, plant and Adarsh himself can all be clicked to explore the site."></div>
+    <p class="hero3d__hint" id="hero3dHint" aria-live="polite">Drag to look around — the laptop, journal, folder, phone and plant are all interactive.</p>
+    <img class="hero3d__fallback" src="assets/hero-desk-v2.png" alt="Illustration of Adarsh at his desk, illustrating and designing">
+    <noscript><style>.hero3d, .hero3d__hint { display: none; } .hero3d__fallback { display: block !important; }</style></noscript>
   </div>
+  <script>
+    window.__hero3dFallbackTimer = setTimeout(function () {
+      var wrap = document.querySelector('.hero3d-wrap');
+      if (wrap) wrap.classList.add('is-fallback');
+    }, 3000);
+  </script>
 
   <svg class="hero__title" viewBox="0 0 760 150" aria-label="Hi, I'm Adarsh">
     <path id="titleCurve" d="M 20,120 Q 380,30 740,120" fill="none" />
@@ -168,8 +173,21 @@
         <div class="card__body">
           <span class="card__tag">UI Design</span>
           <!-- PLACEHOLDER: swap "[App Name]" for the real app name. -->
-          <p class="card__desc">[App Name] &mdash; putting Kerala&rsquo;s government and private bus networks on one live map.</p>
+          <p class="card__desc">A real-time tracker putting Kerala&rsquo;s government and private bus networks on one live map.</p>
           <a href="asap-kerala-transit-case-study.html" class="card__btn">View Project</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="card-wrap">
+      <article class="card card--compact card--coral">
+        <div class="card__image-wrap">
+          <img class="card__image" src="assets/card-motion.svg" alt="Motion design project cover">
+        </div>
+        <div class="card__body">
+          <span class="card__tag">Motion Design</span>
+          <p class="card__desc">Logo animations, plus 50+ clips teaching complex topics in 60 seconds.</p>
+          <a href="motion-graphics-case-study.html" class="card__btn">View Project</a>
         </div>
       </article>
     </div>
@@ -214,6 +232,12 @@
   </div>
 </footer>
 
+<dialog class="phone-modal" id="phoneModal" aria-label="Android phone screens">
+  <button class="phone-modal__close" type="button" aria-label="Close">&times;</button>
+  <iframe data-src="phone-ui.html" title="Android lock screen and home screen"></iframe>
+</dialog>
+
 <script src="script.js"></script>
+<script type="module" src="hero3d.js"></script>
 </body>
 </html>

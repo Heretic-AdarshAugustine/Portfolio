@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split A reveal</title>
+<meta name="claude:search" content="A black and white logo animation. A tilted camera rolls upright and pulls back while streaks of light snap across a construction grid, three parts of a letter A shoot in, a crossbar drives through the left leg and splits it, then the pieces slide together until it joins, gives off a soft blurred glow, turns black on white, and its pieces snap outward with a camera shake before pulling back into the split logo. Replay it, scrub it, slow it down, or hover the finished mark to close it. Also known as a logo reveal or logo intro.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;/* Whole palette. Maroon version: #6C151E, #F5DABF, #FFF6EC */--night:#000;--paper:#fff;--hot:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--paper);font:500 16px/1.4 "Familjen Grotesk",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--night)}
+#stage.light{background:var(--paper)}
+#glow{position:absolute;inset:-25vmax;background:radial-gradient(circle farthest-side at 50% 50%,color-mix(in srgb,var(--paper) 24%,transparent) 0%,color-mix(in srgb,var(--paper) 21.1%,transparent) 10%,color-mix(in srgb,var(--paper) 15.8%,transparent) 20%,color-mix(in srgb,var(--paper) 10.3%,transparent) 30%,color-mix(in srgb,var(--paper) 6.0%,transparent) 40%,color-mix(in srgb,var(--paper) 3.0%,transparent) 50%,color-mix(in srgb,var(--paper) 1.2%,transparent) 60%,color-mix(in srgb,var(--paper) 0.4%,transparent) 70%,transparent 80%);opacity:0}
+#src{position:absolute;width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;background:radial-gradient(circle closest-side,color-mix(in srgb,var(--paper) 36%,transparent) 0%,color-mix(in srgb,var(--paper) 31.7%,transparent) 10%,color-mix(in srgb,var(--paper) 23.8%,transparent) 20%,color-mix(in srgb,var(--paper) 15.5%,transparent) 30%,color-mix(in srgb,var(--paper) 9.0%,transparent) 40%,color-mix(in srgb,var(--paper) 4.5%,transparent) 50%,color-mix(in srgb,var(--paper) 1.8%,transparent) 60%,color-mix(in srgb,var(--paper) 0.5%,transparent) 70%,transparent 80%);opacity:0}
+#stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#hit{position:absolute;left:50%;top:50%;width:min(60vw,46vh);aspect-ratio:1;transform:translate(-50%,-50%);background:none;border:0;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+#stage.light #hit:focus-visible{outline-color:var(--night)}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px max(16px,3vw)}
+footer button{min-height:44px;padding:0 18px;border:1px solid color-mix(in srgb,var(--paper) 50%,transparent);border-radius:6px;background:none;color:inherit;font:inherit;cursor:pointer}
+footer #replay{background:var(--paper);border-color:var(--paper);color:var(--night)}
+footer button[aria-pressed=true]{background:var(--paper);color:var(--night)}
+#scrub{flex:1 1 160px;height:44px;accent-color:var(--paper)}
+#sizes{display:flex;align-items:center;gap:14px;background:var(--paper);border-radius:6px;padding:0 14px;height:56px}
+#sizes svg{flex:none}
+</style>
+</head>
+<body>
+<main id="stage">
+  <div id="glow"></div><div id="src"></div>
+  <svg id="art" viewBox="0 0 400 400" aria-hidden="true"></svg>
+  <button id="hit" aria-label="Logo mark. Hover or tap to join the pieces"></button>
+</main>
+<footer>
+  <button id="replay">Replay</button>
+  <button id="slow" aria-pressed="false">Slow motion</button>
+  <input id="scrub" type="range" min="0" max="4.6" step="0.01" value="0" aria-label="Scrub through the animation">
+  <div id="sizes" role="img" aria-label="The mark at 48, 32 and 16 pixels"></div>
+</footer>
+<script>
+{
+/* ---- The logo, traced from the pencil sketch, in a 400 x 400 box.
+   Four pieces: the left leg is cut in two and the crossbar runs through the
+   cut to the outer edge. Feet and the lower cut are at 45 degrees.
+   g=1 is the split logo, g=0 the joined A. To join, pieces only slide, in two beats:
+   A) the right leg closes sideways and its point goes behind the upper left piece;
+   B) the left pieces clamp onto the crossbar while the right leg slides up by the
+      same amount, passing behind the flat top edge. The whole A is symmetrical. ---- */
+const clamp=v=>Math.min(1,Math.max(0,v));
+const lo=y=>197.36-.36*y, li=y=>241.36-.36*y;   /* left leg: outer, inner edge */
+const ro=y=>202.64+.36*y, ri=y=>158.64+.36*y;   /* right leg: outer, inner edge */
+/* GAP is the true width of every cut, measured straight across it. The
+   crossbar's right end is set tighter: three pieces meet there and the white
+   pools, so an equal gap looks wider than the rest. */
+const GAP=17, GAP_BAR=14, K=Math.hypot(1,.36), D=GAP*Math.SQRT2;
+const A=g=>clamp((1-g)*2), B=g=>Math.max(0,(1-g)*2-1);   /* progress of the two beats */
+const RISE=D/1.36, EASE=(GAP-GAP_BAR)*K-.8;                  /* how far the feet rise; right leg settles back this much */
+/* Hide whatever is above the line y=top: the right leg passing behind the top edge. */
+const under=(top,a)=>{const o=[];a.forEach((p,i)=>{const q=a[(i+1)%a.length];
+  if(p[1]>=top)o.push(p);
+  if((p[1]<top)!==(q[1]<top)){const f=(top-p[1])/(q[1]-p[1]);o.push([p[0]+(q[0]-p[0])*f,top])}});return o};
+const LOW=200+D/1.36;                                  /* top corner of the lower left piece */
+const TIP=76+(GAP*K-16)/.72, NOTCH=76+(28+GAP*K)/.72;  /* right leg: point and inner corner */
+const shift=(a,x,y)=>a.map(p=>[p[0]+x,p[1]+y]);
+const C='var(--night)', N='var(--paper)';
+const PIECES = [
+  {shape:g=>shift([[170,76],[214,76],[li(200-GAP),200-GAP],[lo(200-GAP),200-GAP]],-.36*GAP*B(g),GAP*B(g)),   /* upper left */
+   band:0, from:[324,-900], blow:[-66,-52,-14], pivot:[172,128], color:C, night:N, at:.66, grow:[2.03,2.65]},
+  {shape:g=>under(76+GAP*B(g),shift([[ro(TIP),TIP],[ro(291.7),291.7],[ri(324),324],[ri(NOTCH),NOTCH]],
+     -GAP*K*A(g)+(EASE-.36*RISE)*B(g),-RISE*B(g))),                                                           /* right leg */
+   band:1, from:[324,900],  blow:[86,8,14],     pivot:[262,200], color:C, night:N, at:.8,  grow:[2.03,2.65]},
+  {shape:g=>shift([[lo(LOW),LOW],[li(LOW+32.35),LOW+32.35],[li(324),324],[lo(291.7),291.7]],.36*RISE*B(g),-RISE*B(g)),   /* lower left */
+   band:0, from:[-324,900], blow:[-88,62,-18],  pivot:[121,273], color:C, night:N, at:.94, grow:[2.03,2.65], shove:[8.6,-24]},
+  {shape:g=>[[lo(200),200],[ri(200)-GAP_BAR*K,200],[ri(232)-GAP_BAR*K,232],[li(232),232]],                   /* crossbar: never moves */
+   band:2, from:[-1000,0],  blow:[16,104,-10],  pivot:[178,216], color:C, night:N, at:1.12, grow:[2.03,2.65]}
+];
+const PUSH=1.36;   /* the crossbar hits and drives the left leg apart */
+/* g=1 is untouched; as g reaches 0 pieces overlap by about a unit, to hide the seams. */
+const tuck=g=>g*1.02-.02;
+const pts=a=>a.map(p=>p.join()).join(' ');
+/* Construction bands: each piece's edges, extended off screen. */
+const F=1400, L=(x,k,y)=>x+k*(y-76);
+const BANDS = [
+  {e:[[L(170,-.36,-F),-F,L(170,-.36,F),F],[L(214,-.36,-F),-F,L(214,-.36,F),F]], dir:'up',   at:.08, tilt:-6, src:[12,100]},
+  {e:[[L(186,.36,-F),-F,L(186,.36,F),F],[L(230,.36,-F),-F,L(230,.36,F),F]],     dir:'down', at:.34, tilt:-9, src:[14,0]},
+  {e:[[-F,200,F,200],[-F,232,F,232]],                                       dir:'right',at:.6, tilt:5, src:[0,58]}
+];
+/* SPLIT 1: the pieces land exactly as the split logo. FLY: seconds to arrive. GROW: seconds to extend. */
+/* JOIN: the split holds until here. WHOLE: the A is closed and glows. SNAP: the pieces jump outward, then settle as the split. */
+const END=4.6, FLY=.6, JOIN=2.15, WHOLE=2.65, CUT=3.3, SNAP=3.44;
+
+const $=i=>document.getElementById(i), art=$('art'), stage=$('stage');
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const out=x=>1-(1-x)**3, io=x=>x<.5?4*x**3:1-((-2*x+2)**3)/2;
+
+/* A gradient whose three stops travel: settled colour, bright head, nothing. */
+const grad=(id,settled,head)=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="${settled[0]}" stop-opacity="${settled[1]}"/>
+  <stop offset=".55" stop-color="${head}"/><stop offset="1" stop-color="${head}" stop-opacity="0"/></linearGradient>`;
+const travel=(el,dir,p,from,to,len)=>{
+  const h=from+(to-from)*p, s=to>from?-len:len, v=dir==='right';
+  const a={x1:v?h+s:0,x2:v?h:0,y1:v?0:h+s,y2:v?0:h};
+  for(const k in a)el.setAttribute(k,a[k]);
+};
+/* The glow is a real blur, worked out once on a small canvas and scaled up.
+   Only its opacity animates. GLOW sets the peak strength. */
+const GLOW=.6;
+function blurred(){
+  const N=220, U=700, k=N/U, cv=document.createElement('canvas'); cv.width=cv.height=N;
+  const x=cv.getContext('2d'); x.setTransform(k,0,0,k,150*k,150*k);
+  for(const p of PIECES){x.beginPath();p.shape(0).forEach(q=>x.lineTo(q[0],q[1]));x.fill()}
+  const im=x.getImageData(0,0,N,N), src=Float32Array.from({length:N*N},(_,i)=>im.data[i*4+3]/255);
+  const pass=(a,R,step,jump)=>{const o=new Float32Array(N*N);
+    for(let l=0;l<N;l++){let sum=0;const at=i=>i<0||i>=N?0:a[l*jump+i*step];
+      for(let i=-R;i<=R;i++)sum+=at(i);
+      for(let i=0;i<N;i++){o[l*jump+i*step]=sum/(2*R+1);sum+=at(i+R+1)-at(i-R)}}return o};
+  const blur=R=>{let a=src;for(let n=0;n<3;n++)a=pass(pass(a,R,1,N),R,N,1);return a};
+  const near=blur(5), far=blur(15);
+  const [cr,cg,cb]=getComputedStyle(document.body).color.match(/[\d.]+/g);
+  for(let i=0;i<N*N;i++){
+    /* A little noise hides colour banding in the fade. */
+    const v=(near[i]*.45+far[i]*1.1)*255, a=v<.3?0:v+Math.random()-.5;
+    im.data[i*4]=cr;im.data[i*4+1]=cg;im.data[i*4+2]=cb;im.data[i*4+3]=Math.min(255,a);
+  }
+  x.putImageData(im,0,0); return cv.toDataURL();
+}
+/* Throw distance after the snap: out in a tenth of a second, then pulled home. */
+const THROW=.45;   /* size of the outward snap: 1 is far, 0 is none */
+const kick=u=>u<=0?0:THROW*(u/.12)*Math.exp(1-u/.12)*(1-io(seg(u,.6,.95)));
+art.innerHTML=`<defs>${BANDS.map((_,i)=>grad('b'+i,['var(--paper)',.07],'var(--paper)')).join('')}</defs>
+  <g id="world"><g id="guides">${BANDS.map((b,i)=>{const[a,c]=b.e;return `<g id="g${i}">
+    <polygon points="${a[0]},${a[1]} ${a[2]},${a[3]} ${c[2]},${c[3]} ${c[0]},${c[1]}" fill="url(#b${i})"/>
+    <g id="l${i}" stroke="currentColor" stroke-width="1">${b.e.map(l=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" vector-effect="non-scaling-stroke"/>`).join('')}</g></g>`}).join('')}</g>
+  <image id="halo" x="-150" y="-150" width="700" height="700" href="${blurred()}"/>
+  ${PIECES.map((p,i)=>`<g id="h${i}">${[3,2,1,0].map(k=>`<polygon class="k${k}"/>`).join('')}</g>`).join('')}</g>`;
+
+const mark=(px,g)=>`<svg width="${px}" height="${px}" viewBox="60 60 280 280">${PIECES.map(p=>`<polygon points="${pts(p.shape(tuck(g)))}" fill="${p.color}"/>`).join('')}</svg>`;
+$('sizes').innerHTML=mark(48,1)+mark(32,1)+mark(16,0);
+
+/* The whole film is a function of time, so it can be scrubbed. */
+let gap=1;
+/* A hit: instant on, quick fade. */
+const hitAt=(t,a,k=6)=>t<a?0:Math.exp(-(t-a)*k);
+function render(t){
+  const light=t>=CUT, after=seg(t,CUT,SNAP+.12), u=t-SNAP;
+  stage.classList.toggle('light',light);
+
+  /* Camera: starts close and rolled over, never stops, lands level on WHOLE. */
+  const c=seg(t,0,WHOLE+.1), ease=1-(1-c)**2.2;
+  const gNow=t>=END?Math.max(0,gap):u>=0?seg(u,0,.04):1-io(seg(t,2.03,2.65)), mid=7.83*(1-gNow);
+  const roll=light?0:-13*(1-ease), boom=u<0?0:Math.exp(-u*7),
+    z=(1.5-.72*ease+.12*io(seg(t,WHOLE-.1,SNAP+.4)))*(1-.07*io(seg(t,CUT+.03,SNAP))*(u<0?1:boom)+.1*Math.min(1,Math.max(0,u)*30)*boom);
+  const sx=10*boom*Math.sin(u*75), sy=8*boom*Math.sin(u*93+1)
+  const px=light?0:-26*(1-ease), py=light?0:34*(1-ease);
+  $('world').setAttribute('transform',`translate(${200+sx} ${200+sy}) rotate(${roll+1.6*boom*Math.sin(u*60)}) scale(${z}) translate(${-200+px+mid} ${-200+py})`);
+
+  /* Room light: a corner flares just before each streak, the centre on each hit. */
+  const S=BANDS.reduce((m,b)=>b.at<=t+.07&&b.at>m.at?b:m,{at:-1,src:[50,50]}), sa=S.at-.07;
+  $('src').style.left=S.src[0]+'%'; $('src').style.top=S.src[1]+'%';
+  $('src').style.opacity=light||S.at<0?0:.75*seg(t,sa,sa+.06)*Math.exp(-Math.max(0,t-sa-.06)*4.5);
+  const hits=.35*hitAt(t,.86)+.35*hitAt(t,1)+.35*hitAt(t,1.14)+.8*hitAt(t,PUSH);
+  $('glow').style.opacity=light?0:Math.min(1,.1+hits);
+
+  BANDS.forEach((b,i)=>{
+    const tl=b.tilt*(1-io(seg(t,0,1.35)));
+    const gb=1-io(seg(t,2.03,2.65)), gx=i===1?-GAP*K*A(gb)+EASE*B(gb):0, gy=0;
+    $('g'+i).setAttribute('transform',`rotate(${tl} 200 200) translate(${gx} ${gy})`);
+    PIECES.forEach((p,n)=>{if(p.band===i)$('h'+n).setAttribute('transform',`rotate(${tl} 200 200)`)});
+    travel($('b'+i),b.dir,seg(t,b.at,b.at+.3),b.dir==='up'?620:-220,b.dir==='up'?-900:1300,420);
+    $('b'+i).firstElementChild.setAttribute('stop-opacity',.07+.3*hitAt(t,b.at+.1,5));
+    $('l'+i).setAttribute('opacity',.5*seg(t,b.at+.08,b.at+.3));
+  });
+  $('guides').style.color=light?'var(--night)':'var(--paper)';
+  $('guides').setAttribute('opacity',light?1-after:1);
+
+  /* The A blooms once it is whole. Only opacity animates. */
+  const heat=light?0:GLOW*io(seg(t,WHOLE-.2,WHOLE+.4));
+  $('halo').style.display=heat?'':'none';
+  $('halo').setAttribute('opacity',heat);
+
+  PIECES.forEach((p,i)=>{
+    const G=p.grow;
+    const g=t>=END?Math.max(0,gap):u>=0?seg(u,0,.04):G?1-io(seg(t,G[0],G[1])):1;
+    /* Dim on landing, full white by the time it joins. */
+    const lit=light?1:.5+.5*io(seg(t,JOIN-.15,JOIN+.25)), shape=pts(p.shape(tuck(g)));
+    const pos=q=>(1-seg(q,p.at,p.at+FLY))**5, now=pos(t);
+    /* The slot is tight until the crossbar forces it open. */
+    const sh=p.shove&&t<CUT?1-out(seg(t,PUSH,PUSH+.14)):0, hx=sh?p.shove[0]*sh:0, hy=sh?p.shove[1]*sh:0;
+    for(const el of $('h'+i).children){
+      const k=+el.getAttribute('class')[1], w=k?pos(t-.022*k):now, b=kick(k?u-.02*k:u);   /* k>0: motion trail */
+      const o=!k?lit:light?(u>0&&u<.34?.2/k:0):w-now>.002?.3/k:0;
+      el.setAttribute('opacity',o); if(!o)continue;
+      el.setAttribute('points',shape); el.setAttribute('fill',light?p.color:p.night);
+      el.setAttribute('transform',`translate(${p.from[0]*w+p.blow[0]*b+hx} ${p.from[1]*w+p.blow[1]*b+hy}) rotate(${p.blow[2]*b} ${p.pivot})`);
+    }
+  });
+}
+
+let t=0, playing=true, rate=1, last=0, target=1, vel=0;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(still){t=END;playing=false}
+function tick(now){
+  const dt=Math.min(.04,(now-last)/1000||0); last=now;
+  if(playing){t=Math.min(END,t+dt*rate); if(t>=END){playing=false;gap=1;vel=0} $('scrub').value=t; render(t)}
+  else if(t>=END&&(Math.abs(target-gap)>.001||Math.abs(vel)>.01)){
+    if(still){gap=target;vel=0}
+    else{vel+=((target-gap)*520-vel*46)*dt; gap+=vel*dt}
+    render(t);
+  }
+  requestAnimationFrame(tick);
+}
+$('replay').onclick=()=>{t=0;target=1;playing=true};
+$('slow').onclick=e=>{rate=rate===1?.3:1;e.currentTarget.setAttribute('aria-pressed',rate!==1)};
+$('scrub').oninput=e=>{playing=false;t=+e.target.value;gap=target=1;vel=0;render(t)};
+const hit=$('hit');
+hit.onpointerenter=e=>{if(e.pointerType==='mouse')target=0};
+hit.onpointerleave=e=>{if(e.pointerType==='mouse')target=1};
+hit.onclick=e=>{if(e.pointerType!=='mouse')target=target?0:1};
+window.renderAt=x=>{playing=false;t=x;render(x)};
+render(t); $('scrub').value=t; requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

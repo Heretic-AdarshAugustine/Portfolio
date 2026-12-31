@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Career Service — UX Research Case Study | Adarsh Augustine</title>
+<title>Career Service — UX Design Case Study | Adarsh Augustine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="career.css">
+<link rel="stylesheet" href="wip.css">
 </head>
 <body class="career-page">
 
@@ -49,6 +50,8 @@
   </button>
   <nav class="nav__links" id="nav-links">
     <a href="index.html">Home</a>
+    <a href="index.html#work">Work</a>
+    <a href="visual-design.html">Visual Design</a>
     <a href="about.html">About</a>
     <a href="https://www.linkedin.com/in/adarsh-augustine-ux" target="_blank" rel="noopener">Linkedin</a>
     <a href="https://docs.google.com/document/d/17h42TiYOHcUaAq26e9CIxp-ldGM8yglsutl0dhBler0/edit?usp=sharing" class="btn btn--resume" target="_blank" rel="noopener">Résumé</a>
@@ -57,18 +60,27 @@
 
 <header class="career-hero">
   <div class="career-hero__content">
+    <span class="career-hero__eyebrow">UX Design Case Study</span>
     <h1 class="career-hero__title">Addressing Career Uncertainty Among First Year Students At Algonquin College</h1>
     <hr class="career-hero__rule">
-    <p class="career-hero__subtitle">Helping students connect education, skills, and career pathways through research-driven service improvements.</p>
+    <p class="career-hero__subtitle">One career hub that puts every Algonquin support service &mdash; job postings, workshops, mentorship and program-specific guidance &mdash; behind a single entry point students can actually find.</p>
+    <div class="career-hero__stat">
+      <span class="career-hero__stat-num">68%</span>
+      <span class="career-hero__stat-label">of surveyed first-year students did not know the college&rsquo;s nine career services existed
+        <em>Survey, n&nbsp;&gt;&nbsp;100</em></span>
+    </div>
     <img class="career-hero__logo" src="assets/career/logo-algonquin.png?v=2" alt="Algonquin College">
   </div>
-  <img class="career-hero__img" src="assets/career/hero-illustration.png" alt="Illustration of a student thinking about career pathways">
+  <div class="career-ph career-ph--shot">
+    <span class="career-ph__label">Design placeholder &mdash; product screenshot</span>
+    <p class="career-ph__note">Export the Career Hub home screen at the highest fidelity you have (approx. 1200&times;900, 2&times;) and swap this whole block for an <code>&lt;img class="career-hero__img"&gt;</code>.</p>
+  </div>
 </header>
 
 <div class="career-stats">
   <div class="career-stats__item">
     <img src="assets/career/icon-role.svg" alt="">
-    <div><span class="career-stats__label">Role</span><span class="career-stats__value">UX Researcher</span></div>
+    <div><span class="career-stats__label">Role</span><span class="career-stats__value">UX Research &amp; Design</span></div>
   </div>
   <div class="career-stats__item">
     <img src="assets/career/icon-client.svg" alt="">
@@ -76,11 +88,11 @@
   </div>
   <div class="career-stats__item">
     <img src="assets/career/icon-timeline.svg" alt="">
-    <div><span class="career-stats__label">Timeline</span><span class="career-stats__value">4 months<br>Research - Low fidelity</span></div>
+    <div><span class="career-stats__label">Timeline</span><span class="career-stats__value">4 months<br>Research &ndash; low fidelity</span></div>
   </div>
   <div class="career-stats__item">
     <img src="assets/career/icon-deliverables.svg" alt="">
-    <div><span class="career-stats__label">Deliverables</span><span class="career-stats__value">4 Strategic Outcomes<br>Design solution</span></div>
+    <div><span class="career-stats__label">Deliverables</span><span class="career-stats__value">3 research insights<br>IA, flows &amp; screens</span></div>
   </div>
   <div class="career-stats__item">
     <img src="assets/career/icon-audience.svg" alt="">
@@ -113,7 +125,7 @@
 
   <section class="career-matters">
     <h2 class="career-eyebrow">Why this matters at Algonquin College?</h2>
-    <p class="career-matters__intro">In Canada, the educational institution is ranked and rated by evaluating and considering a lot of factors of which the number of graduates, employment and satisfaction rate are the predominant ones.</p>
+    <p class="career-matters__intro">In Canada, post-secondary institutions are ranked on a range of factors, and graduate numbers, employment rate and student satisfaction carry the most weight among them.</p>
 
     <div class="career-metrics">
       <div class="career-metric-card">
@@ -142,30 +154,8 @@
         </div>
       </div>
 
-      <div class="career-compare">
-        <h4>Post-Graduate Employment Rate Comparison</h4>
-        <div class="career-compare__row">
-          <span class="career-compare__name">Algonquin College</span>
-          <div class="career-compare__track">
-            <div class="career-compare__bar" style="width: 86%; background: var(--c-purple-bar);"></div>
-            <span class="career-compare__pct">86%</span>
-          </div>
-        </div>
-        <div class="career-compare__row">
-          <span class="career-compare__name">University of Ottawa</span>
-          <div class="career-compare__track">
-            <div class="career-compare__bar" style="width: 89%; background: var(--c-green);"></div>
-            <span class="career-compare__pct">89%</span>
-          </div>
-        </div>
-        <div class="career-compare__row">
-          <span class="career-compare__name">Carleton University</span>
-          <div class="career-compare__track">
-            <div class="career-compare__bar" style="width: 88%; background: var(--c-blue);"></div>
-            <span class="career-compare__pct">88%</span>
-          </div>
-        </div>
-        <p class="career-compare__source">Source: Institution&rsquo;s Official Reports &amp; Public Data (Latest Available)</p>
+      <div class="career-context">
+        <p>Employment rate is the headline every Ontario institution is measured on &mdash; and across comparable schools those rates sit within a few points of one another. The rate is not where an institution pulls ahead. The difference is whether students can find and use the support that produces it.</p>
       </div>
     </div>
   </section>
@@ -182,9 +172,9 @@
     <h2 class="career-eyebrow">Objectives</h2>
     <div class="career-objectives-grid">
       <div class="career-objective"><p>Identify gaps in current career services</p></div>
-      <div class="career-objective"><p>Assess services utilization and understand barriers</p></div>
+      <div class="career-objective"><p>Assess service utilization and understand barriers</p></div>
       <div class="career-objective"><p>Understand student expectations and needs</p></div>
-      <div class="career-objective"><p>Reccommend strategies to enhance career support</p></div>
+      <div class="career-objective"><p>Recommend strategies to enhance career support</p></div>
     </div>
   </section>
 
@@ -194,17 +184,17 @@
       <div class="career-approach-card">
         <img src="assets/career/icon-competitive-analysis.svg" alt="">
         <h4>Competitive Analysis</h4>
-        <p>Reviewed top 5 Ontario Institutions</p>
+        <p>Reviewed the top 5 Ontario institutions</p>
       </div>
       <div class="career-approach-card">
         <img src="assets/career/icon-survey.svg" alt="">
         <h4>Survey</h4>
-        <p>Quantitative on awareness, usage and satisfaction</p>
+        <p>Quantitative read on awareness, usage and satisfaction</p>
       </div>
       <div class="career-approach-card">
         <img src="assets/career/icon-interview.svg" alt="">
         <h4>Interview</h4>
-        <p>In depth understanding of their experience.</p>
+        <p>In-depth understanding of their experience</p>
       </div>
       <div class="career-approach-card">
         <img src="assets/career/icon-analysis.svg" alt="">
@@ -214,134 +204,329 @@
     </div>
   </section>
 
-  <section class="career-survey">
-    <h2 class="career-eyebrow">Survey Findings</h2>
-    <p class="career-survey__intro">To gather quantitative insights from our target demographic we recruited over 100 participants using strategies such as cold approaches, snowball sampling, and social media advertising. By agreeing to the informed consent, the survey began with a screening question to identify individuals within our target demographic.</p>
+  <section class="career-research">
+    <h2 class="career-eyebrow">Research</h2>
+    <p class="career-research__intro">Over 100 first-year students completed a screened survey, recruited through cold approaches, snowball sampling and social media advertising. Respondents who opted into further participation were invited to semi-structured interviews under separate informed consent. Three insights survived synthesis &mdash; each one drove a design decision later on this page.</p>
 
-    <div class="career-survey-grid">
-      <div class="career-finding">
-        <h4>Underutilization of services</h4>
-        <p>Most of the other services were underutilized suggesting either low awareness or misalignment with student needs.</p>
-        <div class="career-stat-block">
-          <div class="career-donut">
-            <div class="career-donut__ring" style="--pct: 60"><span>60%</span></div>
-          </div>
-          <div class="career-insight-row">
-            <img src="assets/career/icon-alert-circle.svg" alt="">
-            <p>Students who used one or fewer career services in last 6 months</p>
-          </div>
-        </div>
-      </div>
-      <div class="career-finding">
-        <h4>Unawareness of career services</h4>
-        <p>Unawareness of career services was evident indicating a need for more inclusive promotion strategies.</p>
-        <div class="career-stat-block">
+    <div class="career-insights">
+
+      <article class="career-insight">
+        <div class="career-insight__stat">
           <div class="career-donut">
             <div class="career-donut__ring" style="--pct: 68"><span>68%</span></div>
           </div>
-          <div class="career-insight-row">
-            <img src="assets/career/icon-alert-circle.svg" alt="">
-            <p>Out of nine listed services, 68% of the participants did not know these existed</p>
+        </div>
+        <div class="career-insight__body">
+          <h3>Students can&rsquo;t find what already exists</h3>
+          <p>Of the nine career services the college runs, 68% of participants did not know they existed at all &mdash; and 60% had used one or fewer in the previous six months. The gap is discovery, not supply.</p>
+          <div class="career-quote">
+            <img src="assets/career/icon-quote.svg?v=2" alt="">
+            <p>&ldquo;The job portal is confusing and outdated. It&rsquo;s hard to find relevant opportunities.&rdquo;</p>
+          </div>
+          <p class="career-implication"><span>&rarr; Design implication:</span> every service has to be visible from one entry point, because a student who doesn&rsquo;t know a service exists will never search for it.</p>
+        </div>
+      </article>
+
+      <article class="career-insight">
+        <div class="career-insight__stat">
+          <div class="career-donut">
+            <div class="career-donut__ring" style="--pct: 18"><span>18%</span></div>
           </div>
         </div>
+        <div class="career-insight__body">
+          <h3>Support is scheduled against the timetable, not around it</h3>
+          <p>Only 18% had attended a career workshop. Interviews traced this to timing rather than interest &mdash; sessions run during teaching hours, against the classes students are enrolled in.</p>
+          <div class="career-quote">
+            <img src="assets/career/icon-quote.svg?v=2" alt="">
+            <p>&ldquo;It&rsquo;s hard to attend workshops or events when I have back-to-back classes and assignments.&rdquo;</p>
+          </div>
+          <p class="career-implication"><span>&rarr; Design implication:</span> anything that can be delivered asynchronously should be, so attendance stops competing with coursework.</p>
+        </div>
+      </article>
+
+      <article class="career-insight">
+        <div class="career-insight__stat">
+          <div class="career-donut">
+            <div class="career-donut__ring" style="--pct: 52"><span>52%</span></div>
+          </div>
+        </div>
+        <div class="career-insight__body">
+          <h3>Generic guidance loses to direct industry contact</h3>
+          <p>Job fairs were the single most-used service at 52%, despite running only a handful of times a year. What students turn up for is contact with real employers in their own field &mdash; not advice in the abstract.</p>
+          <div class="career-quote">
+            <img src="assets/career/icon-quote.svg?v=2" alt="">
+            <p>&ldquo;I wish I could get advice that&rsquo;s more specific to my major and the industry I want to enter.&rdquo;</p>
+          </div>
+          <p class="career-implication"><span>&rarr; Design implication:</span> content should default to the student&rsquo;s own program, so relevance is the starting state rather than something they have to filter their way to.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="career-ia">
+    <h2 class="career-eyebrow">Information Architecture &amp; Task Flow</h2>
+    <p class="career-section__intro">The three insights collapse into one structural requirement: a single hub, organized by what a student is trying to do rather than by which department owns the service.</p>
+
+    <div class="career-ph">
+      <span class="career-ph__label">Design placeholder &mdash; information architecture diagram</span>
+      <p class="career-ph__note">A sitemap showing the Career Hub root and its four branches (Opportunities, Workshops, Mentorship, My Plan), with the nine existing college services mapped onto those branches so it is visible that nothing was dropped.</p>
+    </div>
+
+    <div class="career-ph">
+      <span class="career-ph__label">Design placeholder &mdash; primary task flow</span>
+      <p class="career-ph__note">A single-path flow for the core task &mdash; &ldquo;find and save a program-relevant opportunity&rdquo; &mdash; from hub entry through program filter, listing, detail and save, with decision points and the empty/no-match branch marked.</p>
+    </div>
+  </section>
+
+  <section class="career-explorations">
+    <h2 class="career-eyebrow">Explorations</h2>
+    <p class="career-section__intro">One fork mattered more than any other: how a student gets to the right service on arrival.</p>
+    <p class="career-fork">Search-first &nbsp;&middot;&nbsp; Guided feed &nbsp;&middot;&nbsp; Chatbot-first</p>
+
+    <div class="career-ph-grid">
+      <div class="career-ph career-ph--wire">
+        <span class="career-ph__label">Design placeholder &mdash; wireframe A, search-first</span>
+        <p class="career-ph__note">Greyscale, low fidelity: a dominant search field above a flat result list, no category chrome.</p>
+      </div>
+      <div class="career-ph career-ph--wire">
+        <span class="career-ph__label">Design placeholder &mdash; wireframe B, guided feed</span>
+        <p class="career-ph__note">Greyscale, low fidelity: program-filtered cards grouped by service type, with search demoted to the header.</p>
+      </div>
+      <div class="career-ph career-ph--wire">
+        <span class="career-ph__label">Design placeholder &mdash; wireframe C, chatbot-first</span>
+        <p class="career-ph__note">Greyscale, low fidelity: a conversational prompt as the entry point, with services surfaced only as replies.</p>
       </div>
     </div>
 
-    <div class="career-survey-bottom">
-      <div class="career-finding">
-        <h4>Most Used Service</h4>
-        <p>Job fairs are the most used service, which are infrequent. This highlighted strong student interest in employer engagement.</p>
-        <div class="career-insight-row">
-          <img src="assets/career/icon-alert-circle.svg" alt="">
-          <p>Students who used one or fewer career services in last 6 months</p>
-        </div>
+    <div class="career-decision">
+      <h3>Decision: the guided feed</h3>
+      <p>Search-first and chatbot-first both assume the student can name what they want. The research says the opposite &mdash; 68% did not know the nine services existed, so a blank input is a dead end for exactly the students this is meant to reach. The guided feed shows the full range of support before asking the student to articulate anything, which is the only one of the three that treats discovery as the primary problem. Chatbot-first also carried a maintenance cost the college has no team to absorb.</p>
+      <p class="career-tradeoff"><span>Tradeoff:</span> the guided feed is slower for the minority of students who arrive knowing exactly what they need. Keeping search in the header softens that, but it is still an extra step for them &mdash; a cost accepted deliberately in favor of the larger unaware group.</p>
+    </div>
+  </section>
+
+  <section class="career-screens">
+    <h2 class="career-eyebrow">Final Screens</h2>
+    <p class="career-section__intro">Each screen below carries one decision, the evidence behind it, and what that decision cost.</p>
+
+    <div class="career-screen">
+      <div class="career-ph career-ph--screen">
+        <span class="career-ph__label">Design placeholder &mdash; final screen 1, Career Hub home</span>
+        <p class="career-ph__note">High-fidelity home screen with all four branches visible without scrolling; add numbered annotation pins for the service grid, the program badge and the header search.</p>
       </div>
-      <div class="career-bar-list">
-        <div class="career-bar-row">
-          <span class="career-bar-row__name">Job fair</span>
-          <div class="career-bar-row__track">
-            <div class="career-bar-row__fill" style="width: 52%;"></div>
-            <span class="career-bar-row__pct">52%</span>
-          </div>
-        </div>
-        <div class="career-bar-row">
-          <span class="career-bar-row__name">Career Workshops</span>
-          <div class="career-bar-row__track">
-            <div class="career-bar-row__fill" style="width: 18%;"></div>
-            <span class="career-bar-row__pct">18%</span>
-          </div>
-        </div>
-        <div class="career-bar-row">
-          <span class="career-bar-row__name">Resume Review</span>
-          <div class="career-bar-row__track">
-            <div class="career-bar-row__fill" style="width: 8%;"></div>
-            <span class="career-bar-row__pct">8%</span>
-          </div>
-        </div>
-        <div class="career-bar-row">
-          <span class="career-bar-row__name">Career Counseling</span>
-          <div class="career-bar-row__track">
-            <div class="career-bar-row__fill" style="width: 6%;"></div>
-            <span class="career-bar-row__pct">6%</span>
-          </div>
-        </div>
+      <p class="career-screen__caption">Career Hub home &mdash; every service is surfaced on one screen instead of nested behind a menu, because 68% of surveyed students did not know the nine services existed. It cost density: the home screen carries more at once than a typical dashboard, so first-time users need a beat to scan it.</p>
+    </div>
+
+    <div class="career-screen">
+      <div class="career-ph career-ph--screen">
+        <span class="career-ph__label">Design placeholder &mdash; final screen 2, program-filtered opportunities</span>
+        <p class="career-ph__note">High-fidelity opportunity list pre-filtered to the student&rsquo;s program; annotate the active filter chip, the clear-filter affordance and an employer card.</p>
+      </div>
+      <p class="career-screen__caption">Program-filtered opportunity feed &mdash; opportunities default to the student&rsquo;s own program rather than showing everything, because interviewees asked for guidance specific to their major and the industry they want to enter. It cost flexibility: students exploring a switch out of their program have to clear the filter manually, adding a step for that group.</p>
+    </div>
+
+    <div class="career-screen">
+      <div class="career-ph career-ph--screen">
+        <span class="career-ph__label">Design placeholder &mdash; final screen 3, on-demand workshop library</span>
+        <p class="career-ph__note">High-fidelity workshop library with recorded sessions and progress state; annotate the replay control, the duration label and the live-session entry.</p>
+      </div>
+      <p class="career-screen__caption">On-demand workshop library &mdash; workshops are recorded and replayable rather than live-only, because only 18% had attended one and interviewees named back-to-back classes as the reason. It cost the room: recorded sessions lose the live Q&amp;A and peer contact that made the in-person format worth attending.</p>
+    </div>
+  </section>
+
+  <section class="career-system">
+    <h2 class="career-eyebrow">Design System</h2>
+    <p class="career-section__intro">The type scale and palette below are the ones this page is actually built on &mdash; every value is live in <code>career.css</code>.</p>
+
+    <h3 class="career-subhead">Type scale</h3>
+    <div class="career-table-wrap">
+      <table class="career-table">
+        <thead>
+          <tr><th scope="col">Role</th><th scope="col">Size</th><th scope="col">Weight</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Page title</td><td>40 px</td><td>700</td><td>Line height 1.4; drops to 28 px under 960 px, 22 px under 480 px</td></tr>
+          <tr><td>Section eyebrow</td><td>24 px</td><td>600</td><td>Uppercase, purple</td></tr>
+          <tr><td>Lead / banner</td><td>20 px</td><td>500</td><td>Hero subtitle and framing question</td></tr>
+          <tr><td>Block heading</td><td>18 px</td><td>500</td><td>Insight and card headings</td></tr>
+          <tr><td>Body</td><td>16 px</td><td>400</td><td>Line height 1.5</td></tr>
+          <tr><td>Meta / label</td><td>14 px</td><td>400&ndash;600</td><td>Stat strip values, notes, swatch names</td></tr>
+          <tr><td>Caption</td><td>13 px</td><td>400&ndash;600</td><td>Donut labels, hero eyebrow, implication tags</td></tr>
+          <tr><td>Fine print</td><td>12 px</td><td>600</td><td>Placeholder labels, uppercase, 0.1em tracking</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="career-subhead">Color</h3>
+    <div class="career-swatches">
+      <div class="career-swatch">
+        <span class="career-swatch__chip" style="background:#3c2189;"></span>
+        <span class="career-swatch__name">Purple &mdash; #3C2189</span>
+        <span class="career-swatch__meta">11.86:1 on white &middot; AAA</span>
+      </div>
+      <div class="career-swatch">
+        <span class="career-swatch__chip" style="background:#34168f;"></span>
+        <span class="career-swatch__name">Purple deep &mdash; #34168F</span>
+        <span class="career-swatch__meta">12.67:1 on white &middot; AAA</span>
+      </div>
+      <div class="career-swatch">
+        <span class="career-swatch__chip" style="background:#402288;"></span>
+        <span class="career-swatch__name">Purple label &mdash; #402288</span>
+        <span class="career-swatch__meta">11.65:1 on white &middot; AAA</span>
+      </div>
+      <div class="career-swatch">
+        <span class="career-swatch__chip" style="background:#331e6a;"></span>
+        <span class="career-swatch__name">Outcome ground &mdash; #331E6A</span>
+        <span class="career-swatch__meta">13.68:1 vs white text &middot; AAA</span>
+      </div>
+      <div class="career-swatch">
+        <span class="career-swatch__chip career-swatch__chip--bordered" style="background:#f1f0f8;"></span>
+        <span class="career-swatch__name">Purple tint &mdash; #F1F0F8</span>
+        <span class="career-swatch__meta">18.56:1 vs black text &middot; AAA</span>
+      </div>
+      <div class="career-swatch">
+        <span class="career-swatch__chip" style="background:#5b5757;"></span>
+        <span class="career-swatch__name">Muted ink &mdash; #5B5757</span>
+        <span class="career-swatch__meta">7.13:1 on white &middot; AAA</span>
+      </div>
+    </div>
+
+    <div class="career-ph">
+      <span class="career-ph__label">Design placeholder &mdash; component states</span>
+      <p class="career-ph__note">A component sheet showing default, hover, focus, active, disabled and error for the button, filter chip, opportunity card and text input &mdash; one row per component, one column per state.</p>
+    </div>
+  </section>
+
+  <section class="career-states">
+    <h2 class="career-eyebrow">States &amp; Edge Cases</h2>
+    <p class="career-section__intro">A hub built on a filtered feed fails quietly when the feed is empty, so each of these needed a designed answer rather than a default one.</p>
+
+    <div class="career-ph-grid career-ph-grid--states">
+      <div class="career-ph career-ph--state">
+        <span class="career-ph__label">Design placeholder &mdash; empty state</span>
+        <p class="career-ph__note">New student, nothing saved yet: what the hub shows before any activity, and the one action it points to.</p>
+      </div>
+      <div class="career-ph career-ph--state">
+        <span class="career-ph__label">Design placeholder &mdash; loading state</span>
+        <p class="career-ph__note">Skeleton layout for the opportunity feed while listings resolve &mdash; card outlines, not a spinner.</p>
+      </div>
+      <div class="career-ph career-ph--state">
+        <span class="career-ph__label">Design placeholder &mdash; error state</span>
+        <p class="career-ph__note">Listings service unreachable: plain-language message, retry, and what remains usable offline.</p>
+      </div>
+      <div class="career-ph career-ph--state">
+        <span class="career-ph__label">Design placeholder &mdash; no-match state</span>
+        <p class="career-ph__note">Program filter returns zero results: how the hub widens the net rather than dead-ending the student.</p>
+      </div>
+      <div class="career-ph career-ph--state">
+        <span class="career-ph__label">Design placeholder &mdash; edge case</span>
+        <p class="career-ph__note">Program not yet assigned in week one, or a student enrolled in two programs &mdash; what the program filter defaults to when there is no single answer.</p>
       </div>
     </div>
   </section>
 
-  <section class="career-interview">
-    <h2 class="career-eyebrow">Interview Findings</h2>
-    <p class="career-interview__intro">From the survey respondents, students who had shown their interest in further participation in the study were invited for an interview. These semi-structured interviews helped us gather insights into the experiences and challenges students face while seeking career services. The informed consent was sent to the participants before the interview to decide their participation in the study.</p>
+  <section class="career-a11y">
+    <h2 class="career-eyebrow">Accessibility</h2>
+    <p class="career-section__intro">Contrast ratios below were calculated against the WCAG 2.1 relative-luminance formula for the colors this page ships.</p>
 
-    <div class="career-quote-block">
-      <div class="career-quote-row">
-        <div class="career-quote-row__text">
-          <h4>Usability issues with the college career platform</h4>
-          <p>Students face challenges with platform&rsquo;s usability, including outdated listings and a non-user friendly interface.</p>
-        </div>
-        <div class="career-quote">
-          <img src="assets/career/icon-quote.svg?v=2" alt="">
-          <p>&ldquo;The job portal is confusing and outdated. It&rsquo;s hard to find relevant opportunities.&rdquo;</p>
-        </div>
+    <div class="career-table-wrap">
+      <table class="career-table">
+        <thead>
+          <tr><th scope="col">Foreground</th><th scope="col">Background</th><th scope="col">Ratio</th><th scope="col">WCAG</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Body ink #000000</td><td>White #FFFFFF</td><td>21.00:1</td><td>AAA</td></tr>
+          <tr><td>Purple #3C2189</td><td>White #FFFFFF</td><td>11.86:1</td><td>AAA</td></tr>
+          <tr><td>Purple deep #34168F</td><td>White #FFFFFF</td><td>12.67:1</td><td>AAA</td></tr>
+          <tr><td>Purple label #402288</td><td>White #FFFFFF</td><td>11.65:1</td><td>AAA</td></tr>
+          <tr><td>Purple #3C2189</td><td>Purple tint #F1F0F8</td><td>10.48:1</td><td>AAA</td></tr>
+          <tr><td>Body ink #000000</td><td>Purple tint #F1F0F8</td><td>18.56:1</td><td>AAA</td></tr>
+          <tr><td>White #FFFFFF</td><td>Outcome ground #331E6A</td><td>13.68:1</td><td>AAA</td></tr>
+          <tr><td>Muted ink #5B5757</td><td>White #FFFFFF</td><td>7.13:1</td><td>AAA</td></tr>
+          <tr class="career-table__fail"><td>Old grey #9B9898</td><td>White #FFFFFF</td><td>2.86:1</td><td>Fails AA &mdash; retired from this page</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="career-note">The last row is the one real failure this page had: a 12&nbsp;px source line at 2.86:1. It went out with the three-school employment-rate comparison, and #5B5757 replaced it as the muted tone.</p>
+
+    <div class="career-ph-grid career-ph-grid--two">
+      <div class="career-ph">
+        <span class="career-ph__label">Design placeholder &mdash; touch targets</span>
+        <p class="career-ph__note">An annotated screen with 44&times;44&nbsp;px hit areas overlaid on every interactive element, flagging any that fall short and how spacing resolves them.</p>
       </div>
-      <div class="career-quote-row">
-        <div class="career-quote-row__text">
-          <h4>Time management and academic balance</h4>
-          <p>Balancing academics with career development activities is a major challenge for many students.</p>
-        </div>
-        <div class="career-quote">
-          <img src="assets/career/icon-quote.svg?v=2" alt="">
-          <p>&ldquo;It&rsquo;s hard to attend workshops or events when I have back-to-back classes and assignments.&rdquo;</p>
-        </div>
-      </div>
-      <div class="career-quote-row">
-        <div class="career-quote-row__text">
-          <h4>Desire for more personalized and industry-aligned support</h4>
-          <p>Students want tailored guidance that aligns with their career goals and industry trends.</p>
-        </div>
-        <div class="career-quote">
-          <img src="assets/career/icon-quote.svg?v=2" alt="">
-          <p>&ldquo;I wish I could get advice that&rsquo;s more specific to my major and the industry I want to enter.&rdquo;</p>
-        </div>
+      <div class="career-ph">
+        <span class="career-ph__label">Design placeholder &mdash; screen reader labels</span>
+        <p class="career-ph__note">The accessibility annotation layer: accessible name, role and reading order for the service grid, filter chips and opportunity cards, plus alt text for every icon that carries meaning.</p>
       </div>
     </div>
   </section>
 
-  <section class="career-opportunities">
-    <h2 class="career-eyebrow">Strategic Opportunities</h2>
-    <p class="career-opportunities__intro">Based on the survey and interview findings, three strategic opportunities emerged to reshape how career services reach and support first-year students.</p>
-    <div class="career-opportunities-grid">
-      <div class="career-opportunity">
-        <h4>Career Dashboard</h4>
-        <p>One intuitive platform for all career resources &mdash; job postings, mentorship, workshops, events and career tools.</p>
+  <section class="career-impact">
+    <h2 class="career-eyebrow">Impact</h2>
+    <p class="career-section__intro">Nothing here is a claimed result. What follows separates what was measured from what is projected, and states plainly which is which.</p>
+
+    <div class="career-impact__part">
+      <h3><span class="career-impact__tag">Measured</span> What the research actually establishes</h3>
+      <p>Over 100 screened first-year students completed the survey, producing the four figures used throughout this page: 68% unaware of the nine services, 60% using one or fewer in six months, 52% job-fair usage, 18% workshop attendance. Semi-structured interviews with a subset of those respondents produced the three quotes above.</p>
+      <p class="career-note"><strong>The sample is self-selected, not random</strong>, recruited partly through snowball sampling and social media, so it skews toward students already willing to talk about career support &mdash; and the interviews drew from a subset of those respondents, so the qualitative n is smaller still. It describes the problem well; it does not generalize to the whole first-year cohort. <strong>The design itself has not been usability tested.</strong> No task-success, time-on-task or satisfaction figure exists for it, and none is claimed.</p>
+    </div>
+
+    <div class="career-impact__part">
+      <h3><span class="career-impact__tag">Baseline</span> Comparison against the current service</h3>
+      <div class="career-ph">
+        <span class="career-ph__label">Design placeholder &mdash; baseline comparison</span>
+        <p class="career-ph__note">Run the same task on the existing college portal and on this prototype, then record both results here: task, n, success rate on current portal, success rate on prototype, and the delta. Leave blank until the test is run.</p>
       </div>
-      <div class="career-opportunity">
-        <h4>Program specific Guidance</h4>
-        <p>Tailored career pathways, program specific resources, and alumni success stories to show real possibilities.</p>
-      </div>
-      <div class="career-opportunity">
-        <h4>Mentorship hub</h4>
-        <p>A platform dedicated to connecting with alumni, faculty, and industry professionals for guidance and support.</p>
+    </div>
+
+    <div class="career-impact__part">
+      <h3><span class="career-impact__tag career-impact__tag--warn">Projection</span> Not a result</h3>
+      <p>68% of surveyed students were unaware the nine services existed. If a single discoverable entry point converts even one third of that unaware group into using at least one service:</p>
+      <p class="career-math">0.68 &times; 0.33 = 0.22 &nbsp;&rarr;&nbsp; a 22-percentage-point lift in service awareness</p>
+      <p class="career-note">The one-third conversion rate is <strong>an assumption, not a measurement</strong>. <span class="wip">It is the figure the baseline test above is designed to replace. </span>Treat the 22 points as the shape of the opportunity, not as an outcome.</p>
+    </div>
+
+    <div class="career-impact__part">
+      <h3><span class="career-impact__tag">Pilot</span> If piloted, I&rsquo;d measure</h3>
+      <div class="career-table-wrap">
+        <table class="career-table">
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col">Baseline</th><th scope="col">Target</th><th scope="col">Instrumentation</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Unaware that the nine services exist</td>
+              <td>68% (survey, n&nbsp;&gt;&nbsp;100)</td>
+              <td>&le;&nbsp;30%</td>
+              <td>Repeat the identical nine-service recall question in an end-of-term survey</td>
+            </tr>
+            <tr>
+              <td>Students using one or fewer services in six months</td>
+              <td>60% (survey, n&nbsp;&gt;&nbsp;100)</td>
+              <td>&le;&nbsp;35%</td>
+              <td>Hub event logging &mdash; distinct services opened per student per term</td>
+            </tr>
+            <tr>
+              <td>Workshop attendance</td>
+              <td>18% (survey, n&nbsp;&gt;&nbsp;100)</td>
+              <td>30%</td>
+              <td>Live registrations plus on-demand playback events</td>
+            </tr>
+            <tr>
+              <td>Finds a program-relevant opportunity unaided in one session</td>
+              <td class="career-table__todo">Not yet measured &mdash; supply from baseline test</td>
+              <td>80%</td>
+              <td>Moderated usability test, 8&ndash;10 first-year students, single task</td>
+            </tr>
+            <tr>
+              <td>Reaches an employer or mentor through the hub</td>
+              <td class="career-table__todo">Not yet measured &mdash; supply from pilot term</td>
+              <td>25%</td>
+              <td>Mentorship requests and job-fair RSVPs attributed to hub sessions</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -350,7 +535,7 @@
     <div class="career-outcome__text">
       <div>
         <h2 class="career-eyebrow">Outcome</h2>
-        <p class="career-outcome__lead">This research identifies three strategic opportunities to improve career support for first year students by making services:</p>
+        <p class="career-outcome__lead">Three research insights became three design decisions, aimed at making career support for first-year students:</p>
       </div>
       <ul class="career-outcome__checklist">
         <li><img src="assets/career/icon-tick.svg" alt="">Easier to discover</li>

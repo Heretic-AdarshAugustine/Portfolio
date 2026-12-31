@@ -163,6 +163,29 @@
 .motion-approach-card h4 { font-size: 15px; font-weight: 500; color: var(--c-coral-label); text-transform: uppercase; margin: 0; }
 .motion-approach-card p { font-size: 15px; margin: 0; line-height: 1.4; }
 
+/* ---------- Logo animation ---------- */
+
+.motion-logos__intro { font-size: 16px; line-height: 1.5; margin: 0 0 24px; }
+
+.motion-logo { margin: 0 0 40px; }
+.motion-logo:last-child { margin-bottom: 0; }
+
+.motion-logo__frame {
+  display: block;
+  width: 100%;
+  height: clamp(460px, 75vh, 620px);
+  border: 1px solid var(--c-coral-border);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.motion-logo__frame--dark { background: #000; border-color: #000; }
+
+.motion-logo figcaption { margin-top: 12px; }
+.motion-logo h3 { font-size: 18px; font-weight: 600; color: var(--c-coral-label); margin: 0 0 4px; }
+.motion-logo p { font-size: 16px; line-height: 1.5; margin: 0; }
+.motion-logo a { color: var(--c-coral-deep); }
+
 /* ---------- Selected samples ---------- */
 
 .motion-samples__intro { font-size: 16px; line-height: 1.5; margin: 0 0 24px; }

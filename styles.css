@@ -277,61 +277,98 @@ button:focus-visible {
   padding-top: 40px;
 }
 
-/* Five-photo cluster, matching the Figma desktop hero (node 865:278)
-   exactly: one fixed-aspect stage, each photo absolutely positioned by
-   the percentages Figma reports, so it scales as a unit at any width. */
-.hero__cluster {
+/* Interactive 3D hero: a Three.js desk scene standing in for the old
+   photo cluster. The canvas is sized by hero3d.js off this wrapper's
+   rendered box, so sizing lives here in plain CSS, not inline styles. */
+.hero3d-wrap {
   position: relative;
   width: 100%;
-  max-width: 1018px;
-  aspect-ratio: 1017.81 / 442.32;
-  margin: 0 auto 24px;
+  max-width: 900px;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto 16px;
 }
 
-.hero-photo-wrap {
+.hero3d {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.hero3d canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: var(--r-image);
+  cursor: grab;
+}
+
+.hero3d__hint {
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 8px 0 0;
+  min-height: 1.4em;
+}
+
+/* Android UI overlay, opened by clicking the phone on the desk. */
+.phone-modal {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.phone-modal::backdrop {
+  background: rgba(43, 42, 41, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.phone-modal iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  color-scheme: light;
+}
+
+.phone-modal__close {
   position: absolute;
-  perspective: 800px;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #2b2a29;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
 }
 
-.hero-photo-wrap--far-left { left: 0%; top: 41.73%; width: 23.08%; z-index: 1; }
-.hero-photo-wrap--left { left: 14.98%; top: 18.41%; width: 25.31%; z-index: 2; }
-.hero-photo-wrap--center { left: 35.98%; top: 0%; width: 27.21%; z-index: 3; }
-.hero-photo-wrap--right { left: 59.08%; top: 18.05%; width: 25.71%; z-index: 2; }
-.hero-photo-wrap--far-right { left: 76.92%; top: 41.73%; width: 23.08%; z-index: 1; }
-
-/* Hovering any card brings it to the front of the stack — it never
-   moves from its spot, only its stacking order changes. */
-.hero-photo-wrap:hover { z-index: 10; }
-
-.hero__photo {
+/* Static fallback shown when WebGL is unavailable, or hero3d.js fails
+   to load/run before the timeout in index.html flips this class on. */
+.hero3d__fallback {
+  display: none;
   width: 100%;
   height: auto;
   border-radius: var(--r-image);
-  border: 6px solid var(--surface);
-  object-fit: cover;
   box-shadow: var(--shadow);
+}
+
+.hero3d-wrap.is-fallback .hero3d,
+.hero3d-wrap.is-fallback .hero3d__hint {
+  display: none;
+}
+
+.hero3d-wrap.is-fallback .hero3d__fallback {
   display: block;
-  transition: transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
-
-.hero__photo--far-left { aspect-ratio: 234.9 / 257.7; transform: rotate(-18deg); }
-.hero__photo--left { aspect-ratio: 257.6 / 295.5; transform: rotate(-8deg); }
-
-.hero__photo--center {
-  aspect-ratio: 276.9 / 332.3;
-  background: var(--canvas);
-  object-fit: contain;
-  padding: 14px;
-}
-
-.hero__photo--right { aspect-ratio: 261.7 / 298.7; transform: rotate(9deg); }
-.hero__photo--far-right { aspect-ratio: 234.9 / 257.7; transform: rotate(18deg); }
-
-.hero-photo-wrap--far-left:hover .hero__photo--far-left { transform: rotate(-18deg) scale(1.04); }
-.hero-photo-wrap--left:hover .hero__photo--left { transform: rotate(-8deg) scale(1.04); }
-.hero-photo-wrap--center:hover .hero__photo--center { transform: scale(1.04); }
-.hero-photo-wrap--right:hover .hero__photo--right { transform: rotate(9deg) scale(1.04); }
-.hero-photo-wrap--far-right:hover .hero__photo--far-right { transform: rotate(18deg) scale(1.04); }
 
 .hero__title {
   width: 100%;
@@ -666,7 +703,7 @@ button:focus-visible {
   .nav__links { gap: 24px; flex-wrap: wrap; }
 
   .hero { padding: 24px 16px; }
-  .hero__cluster { transform: scale(0.7); margin-bottom: -40px; }
+  .hero3d-wrap { max-width: 640px; }
 
   .works { padding: 48px 24px; }
   .works__grid { grid-template-columns: 1fr; }
@@ -708,24 +745,8 @@ button:focus-visible {
 
   .hero { padding: 36px 24px 8px; }
 
-  .hero__cluster {
-    position: relative;
-    width: 100%;
-    max-width: 230px;
-    aspect-ratio: 352 / 252;
-    margin: 0 auto 32px;
-  }
-  .hero-photo-wrap--far-left,
-  .hero-photo-wrap--far-right { display: none; }
-  .hero-photo-wrap--left { position: absolute; top: 14%; left: -3%; width: 50%; margin: 0; }
-  .hero-photo-wrap--center { position: absolute; top: 0; left: 24.3%; width: 52%; margin: 0; }
-  .hero-photo-wrap--right { position: absolute; top: 14%; left: 53%; width: 50%; margin: 0; }
-  .hero__photo--left,
-  .hero__photo--center,
-  .hero__photo--right { width: 100%; height: auto; border-width: 4px; }
-  .hero__photo--left,
-  .hero__photo--right { aspect-ratio: 173 / 223; }
-  .hero__photo--center { aspect-ratio: 184 / 249; padding: 8px; }
+  .hero3d-wrap { max-width: 340px; aspect-ratio: 1 / 1.05; margin: 0 auto 20px; }
+  .hero3d__hint { font-size: 13px; padding: 0 8px; }
 
   .works { padding: 32px 24px; gap: 24px; }
 

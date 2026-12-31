@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 293.333 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="motionCardBg" x1="0" y1="0" x2="293.333" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDEEF1"/>
+      <stop offset="1" stop-color="#FCE4E9"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 5.72917C0 2.56504 2.56504 0 5.72917 0H287.604C290.768 0 293.333 2.56504 293.333 5.72917V214.271C293.333 217.435 290.768 220 287.604 220H5.72917C2.56504 220 0 217.435 0 214.271V5.72917Z" fill="url(#motionCardBg)"/>
+  <circle cx="146.667" cy="110" r="76" fill="#F6DCE1"/>
+  <path d="M30 60 Q10 110 30 160" stroke="#F0C2CE" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M263 60 Q283 110 263 160" stroke="#F0C2CE" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <circle cx="146.667" cy="110" r="46" fill="#C94965"/>
+  <path d="M133 88L169 110L133 132V88Z" fill="#FFFFFF"/>
+</svg>

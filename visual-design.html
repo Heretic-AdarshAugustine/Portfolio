@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="visual-design.css">
+<link rel="stylesheet" href="wip.css">
 </head>
 <body>
 
@@ -158,44 +159,36 @@
   <div class="vd-section__head">
     <span class="vd-section__eyebrow">Motion Graphic Designer, 2022–2023</span>
     <h2 class="vd-section__title">Motion</h2>
-    <p class="vd-section__intro">Click to play — the video loops once it starts. Use the arrows to switch between the reel and the explainer sample. Neither loads until you ask for it.</p>
+    <p class="vd-section__intro">Click a poster to play — the video loops once it starts. Neither loads until you ask for it.</p>
   </div>
-  <div class="vd-motion-wrap">
+  <div class="vd-motion-stack">
+
     <div class="vd-video-card">
-      <div class="vd-carousel vd-carousel--video" data-carousel>
-
-        <div class="vd-video-card__frame is-active"
-             data-video-src="assets/visual-design/demo-reel-web.mp4"
-             data-caption-title="2024 Demo Reel"
-             data-caption-text="The full reel, with audio — a cut of clips from a 15-month run producing 50+ animated learning pieces.">
-          <img src="assets/visual-design/demo-reel-poster.jpg" alt="Poster frame for the 2024 motion demo reel" loading="lazy">
-          <span class="vd-video-card__play" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,0.35)"/><path d="M10 8.5 16 12l-6 3.5v-7Z" fill="#fff"/></svg>
-          </span>
-        </div>
-
-        <div class="vd-video-card__frame"
-             data-video-src="assets/visual-design/explainer-video-web.mp4"
-             data-caption-title="Explainer Video Sample"
-             data-caption-text="A short explainer-style piece showing the same storyboard-first, repeatable-visual-system approach used across the series.">
-          <img src="assets/visual-design/explainer-video-poster.jpg" alt="Poster frame for an explainer video sample" loading="lazy">
-          <span class="vd-video-card__play" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,0.35)"/><path d="M10 8.5 16 12l-6 3.5v-7Z" fill="#fff"/></svg>
-          </span>
-        </div>
-
-        <button type="button" class="vd-carousel__nav vd-carousel__nav--prev" aria-label="Previous video">&lsaquo;</button>
-        <button type="button" class="vd-carousel__nav vd-carousel__nav--next" aria-label="Next video">&rsaquo;</button>
-        <div class="vd-carousel__dots">
-          <button type="button" class="vd-carousel__dot is-active" aria-label="Show 2024 Demo Reel"></button>
-          <button type="button" class="vd-carousel__dot" aria-label="Show Explainer Video Sample"></button>
-        </div>
+      <div class="vd-video-card__frame" data-video-src="assets/visual-design/demo-reel-web.mp4" data-video-title="2024 Demo Reel">
+        <img src="assets/visual-design/demo-reel-poster.jpg" alt="Poster frame for the 2024 motion demo reel" loading="lazy">
+        <span class="vd-video-card__play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,0.35)"/><path d="M10 8.5 16 12l-6 3.5v-7Z" fill="#fff"/></svg>
+        </span>
       </div>
       <div class="vd-video-card__body">
-        <p class="vd-card__title" data-caption-title-out>2024 Demo Reel</p>
-        <p class="vd-card__caption" data-caption-text-out>The full reel, with audio — a cut of clips from a 15-month run producing 50+ animated learning pieces.</p>
+        <p class="vd-card__title">2024 Demo Reel</p>
+        <p class="vd-card__caption">The full reel, with audio — a cut of clips from a 15-month run producing 50+ animated learning pieces.</p>
       </div>
     </div>
+
+    <div class="vd-video-card">
+      <div class="vd-video-card__frame" data-video-src="assets/visual-design/explainer-video-web.mp4" data-video-title="Explainer Video Sample">
+        <img src="assets/visual-design/explainer-video-poster.jpg" alt="Poster frame for an explainer video sample" loading="lazy">
+        <span class="vd-video-card__play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,0.35)"/><path d="M10 8.5 16 12l-6 3.5v-7Z" fill="#fff"/></svg>
+        </span>
+      </div>
+      <div class="vd-video-card__body">
+        <p class="vd-card__title">Explainer Video Sample</p>
+        <p class="vd-card__caption">A short explainer-style piece showing the same storyboard-first, repeatable-visual-system approach used across the series.</p>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -238,7 +231,7 @@
   document.querySelectorAll('.vd-video-card__frame').forEach(function (frame) {
     frame.addEventListener('click', function onClick() {
       var src = frame.getAttribute('data-video-src');
-      var title = frame.getAttribute('data-caption-title') || '';
+      var title = frame.getAttribute('data-video-title') || '';
       var video = document.createElement('video');
       video.setAttribute('controls', '');
       video.setAttribute('autoplay', '');
@@ -253,42 +246,27 @@
       frame.appendChild(video);
       frame.classList.add('is-playing');
       frame.removeEventListener('click', onClick);
+      // The autoplay attribute alone isn't always honored on an element
+      // created after the click, so call play() explicitly too — this
+      // still counts as user-gesture-initiated, so it's allowed with sound.
+      video.play().catch(function () {});
     });
   });
 
-  // Carousels: one slide shown at a time, swapped via the arrow buttons
-  // or dots. Handles both the poster-pair carousel (.vd-card__frame
-  // slides, shared caption) and the video carousel (.vd-video-card__frame
-  // slides, each with its own caption swapped in via data attributes).
-  // Poster slides still get wired into the lightbox below automatically;
-  // video slides keep their own click-to-play wiring above.
+  // Blue/green colorway carousel: one slide shown at a time, swapped via
+  // the arrow buttons or dots. Slides are plain .vd-card__frame elements,
+  // so they still get wired into the lightbox below automatically.
   document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
-    var slides = carousel.querySelectorAll('.vd-card__frame, .vd-video-card__frame');
+    var slides = carousel.querySelectorAll('.vd-card__frame');
     var dots = carousel.querySelectorAll('.vd-carousel__dot');
     var prev = carousel.querySelector('.vd-carousel__nav--prev');
     var next = carousel.querySelector('.vd-carousel__nav--next');
-    var titleOut = carousel.parentElement.querySelector('[data-caption-title-out]');
-    var textOut = carousel.parentElement.querySelector('[data-caption-text-out]');
     var index = 0;
 
     function show(i) {
       index = (i + slides.length) % slides.length;
-      slides.forEach(function (s, si) {
-        var active = si === index;
-        s.classList.toggle('is-active', active);
-        if (!active) {
-          var vid = s.querySelector('video');
-          if (vid) { vid.pause(); }
-        }
-      });
+      slides.forEach(function (s, si) { s.classList.toggle('is-active', si === index); });
       dots.forEach(function (d, di) { d.classList.toggle('is-active', di === index); });
-      var current = slides[index];
-      if (titleOut && current.hasAttribute('data-caption-title')) {
-        titleOut.textContent = current.getAttribute('data-caption-title');
-      }
-      if (textOut && current.hasAttribute('data-caption-text')) {
-        textOut.textContent = current.getAttribute('data-caption-text');
-      }
     }
 
     if (prev) { prev.addEventListener('click', function (e) { e.stopPropagation(); show(index - 1); }); }

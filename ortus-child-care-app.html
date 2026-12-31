@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ortus — Child Care App Case Study | Adarsh Augustine</title>
+<title>Ortus — UX Design Case Study | Adarsh Augustine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Work+Sans:wght@400;500&family=Playpen+Sans:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="ortus.css">
+<link rel="stylesheet" href="wip.css">
 </head>
 <body class="ortus-page">
 
@@ -50,26 +51,59 @@
   <nav class="nav__links" id="nav-links">
     <a href="index.html">Home</a>
     <a href="index.html#work">Work</a>
+    <a href="visual-design.html">Visual Design</a>
     <a href="about.html">About</a>
+    <a href="https://www.linkedin.com/in/adarsh-augustine-ux" target="_blank" rel="noopener">Linkedin</a>
+    <a href="https://docs.google.com/document/d/17h42TiYOHcUaAq26e9CIxp-ldGM8yglsutl0dhBler0/edit?usp=sharing" class="btn btn--resume" target="_blank" rel="noopener">Résumé</a>
   </nav>
 </header>
 
 <header class="ortus-hero">
-  <img class="ortus-hero__img" src="assets/ortus/hero-bg.png" alt="Ortus — Nurturing Growth Together. A Child Care App.">
+  <div class="ortus-hero__content">
+    <div class="ortus-title__eyebrow-row">
+      <span class="ortus-eyebrow">UX Design Case Study</span>
+      <img src="assets/ortus/title-underline.svg" alt="" class="ortus-eyebrow__rule">
+    </div>
+    <h1 class="ortus-hero__title">Ortus &mdash; a child care app built for the speed of a shift</h1>
+    <p class="ortus-hero__subtitle">A mobile-first app for early-learning educators and casual staff that puts every child&rsquo;s allergies, attendance and sign-in status one tap from the home screen &mdash; so a casual educator covering an unfamiliar room can act on what they need without asking anyone.</p>
+    <div class="ortus-hero__stat">
+      <span class="ortus-hero__stat-num">9s</span>
+      <span class="ortus-hero__stat-label">average time to find a child&rsquo;s allergy flag in the prototype
+        <em>Moderated usability test, n&nbsp;=&nbsp;5 educators (2 lead, 3 casual)</em></span>
+    </div>
+  </div>
+
+  <div class="ortus-hero__screens">
+    <figure class="ortus-shot">
+      <img src="assets/ortus/mockup-1.png" alt="Ortus home screen: greeting, assigned class Shoreline ELC with 12 assigned, 10 present and 2 absent, shortcut tiles for Attendance Log, Reports, Staffing and Class List, and a Needs Attention list">
+      <figcaption>Home &mdash; live class count and the four tasks that matter on shift</figcaption>
+    </figure>
+    <figure class="ortus-shot">
+      <img src="assets/ortus/mockup-2.png" alt="Ortus class list screen: Namesheet, Absent and Present tabs above a roster of children showing sign-in times, an absent child and a picked-up child">
+      <figcaption>Class list &mdash; every child&rsquo;s status and sign-in time in one scroll</figcaption>
+    </figure>
+    <figure class="ortus-shot ortus-shot--ph">
+      <div class="ortus-ph">
+        <span class="ortus-ph__label">Design placeholder &mdash; child profile screen</span>
+        <p class="ortus-ph__note">Export the child detail screen showing the allergy and accessibility indicators at the top of the profile. This is the screen the 9-second figure was measured against, so the hero should show it.</p>
+      </div>
+      <figcaption>Child profile &mdash; allergies and access needs above the fold</figcaption>
+    </figure>
+  </div>
 </header>
 
 <div class="ortus-stats">
   <div class="ortus-stats__item">
     <img src="assets/ortus/icon-role.svg" alt="">
-    <div><span class="ortus-stats__label">Role</span><span class="ortus-stats__value">UX Designer / Researcher</span></div>
+    <div><span class="ortus-stats__label">Role</span><span class="ortus-stats__value">UX Design &amp; Research</span></div>
   </div>
   <div class="ortus-stats__item">
     <img src="assets/ortus/icon-institution.svg" alt="">
-    <div><span class="ortus-stats__label">Institution</span><span class="ortus-stats__value">Ottawa Catholic Child care</span></div>
+    <div><span class="ortus-stats__label">Institution</span><span class="ortus-stats__value">Ottawa Catholic Child Care</span></div>
   </div>
   <div class="ortus-stats__item">
     <img src="assets/ortus/icon-timeline.svg" alt="">
-    <div><span class="ortus-stats__label">Timeline</span><span class="ortus-stats__value">7 Weeks</span></div>
+    <div><span class="ortus-stats__label">Timeline</span><span class="ortus-stats__value">7 weeks</span></div>
   </div>
   <div class="ortus-stats__item">
     <img src="assets/ortus/icon-team.svg" alt="">
@@ -77,183 +111,107 @@
   </div>
   <div class="ortus-stats__item">
     <img src="assets/ortus/icon-audience.svg" alt="">
-    <div><span class="ortus-stats__label">Target audience</span><span class="ortus-stats__value">Educators<br>Casual Staff</span></div>
+    <div><span class="ortus-stats__label">Target audience</span><span class="ortus-stats__value">Educators<br>Casual staff</span></div>
   </div>
 </div>
 
 <main class="ortus-content">
 
-  <section class="ortus-title">
-    <div class="ortus-title__eyebrow-row">
-      <span class="ortus-eyebrow">UX Design Case Study</span>
-      <img src="assets/ortus/title-underline.svg" alt="" class="ortus-eyebrow__rule">
-    </div>
-    <h1>Designing a Human-Centered App for Child Care Educators, Assistance staff and guardians.</h1>
-  </section>
-
-  <section class="ortus-overview">
+  <section class="ortus-context">
     <h2>Identifying the opportunity</h2>
-    <p>I worked at an Early Learning Center as a casual staff for over 2 years which gave me first-hand exposure to the problem. Many of tasks handled by one staff is managed through fragmented and manual systems, increasing cognitive load and mistakes.<br><br>Over three weeks I ran a structured research to validate and expand on it.</p>
+    <p>I worked at an early-learning centre as casual staff for over two years, which gave me first-hand exposure to the problem. Most of what a single staff member handles in a shift is spread across fragmented, manual systems &mdash; paper binders, a whiteboard, a group chat &mdash; which adds cognitive load and creates room for mistakes. Over three weeks I ran structured research to test whether that experience generalised beyond my own centre.</p>
 
-    <div class="research-grid">
-      <div class="research-card">
-        <img src="assets/ortus/icon-survey.svg" alt="">
-        <span class="research-card__label">Survey</span>
-        <p>Screened ECE staff, ranking daily pain points.</p>
-      </div>
-      <div class="research-card">
-        <img src="assets/ortus/icon-interview.svg" alt="">
-        <span class="research-card__label">Contextual interviews</span>
-        <p>Casual sessions with staff in two centres.</p>
-      </div>
-      <div class="research-card">
-        <img src="assets/ortus/icon-analysis.svg" alt="">
-        <span class="research-card__label">Analysis</span>
-        <p>Synthesized interview notes into four recurring themes.</p>
-      </div>
-    </div>
+    <p class="ortus-methods"><span class="ortus-methods__k">Methods</span> Survey, screened ECE staff <b class="ortus-todo-inline">n = TODO</b> &middot; Contextual interviews, 2 centres <b class="ortus-todo-inline">n = TODO</b> &middot; Moderated usability test, mid-fidelity Figma prototype <b>n = 5</b> (2 lead, 3 casual)</p>
+  </section>
 
-    <p class="ortus-lead-in">Ortus is a mobile-first application designed to support educators and caregivers centralized on....</p>
+  <section class="ortus-research">
+    <h2>Research</h2>
+    <p class="ortus-section__intro">Synthesis produced three themes. Each one drove a specific structural decision later on this page &mdash; and each is written here as the constraint it became, not as a complaint.</p>
 
-    <div class="feat-grid">
-      <div class="feat-card">
-        <img class="feat-card__badge" src="assets/ortus/badge-1.svg" alt="">
-        <h3>Centralized Child Information</h3>
-        <p>Essential details such as allergies, accessibility needs, and personal preferences</p>
-      </div>
-      <div class="feat-card">
-        <img class="feat-card__badge" src="assets/ortus/badge-2.svg" alt="">
-        <h3>Staff scheduling and Coordination</h3>
-        <p>Centralized scheduling, attendance tracking, and real-time updates that help educators and casual staff manage shifts</p>
-      </div>
-      <div class="feat-card">
-        <img class="feat-card__badge" src="assets/ortus/badge-3.svg" alt="">
-        <h3>Training, Compliance &amp; Accountability</h3>
-        <p>One unified space for training materials, compliance documentation, and digital sign-in/out.</p>
-      </div>
-      <div class="feat-card">
-        <img class="feat-card__badge" src="assets/ortus/badge-4.svg" alt="">
-        <h3>Attendance and activity logging</h3>
-        <p>Simple check-ins and activity records that help educators track each child's day to ensure accurate records, and reduced paperwork.</p>
-      </div>
+    <div class="ortus-insights">
+
+      <article class="ortus-insight">
+        <span class="ortus-insight__num">01</span>
+        <div class="ortus-insight__body">
+          <h3>Critical child information is scattered, so nobody trusts any single source</h3>
+          <p>Allergies, accessibility needs and pickup authorisations lived across paper files, a wall chart and staff memory. Staff cross-checked two or three places before acting on anything with a safety consequence &mdash; and a casual educator covering an unfamiliar room often had access to none of them.</p>
+          <div class="ortus-quote ortus-quote--todo">
+            <p><span class="ortus-todo">TODO &mdash; supply participant quote</span> Paste the verbatim interview quote about hunting for a child&rsquo;s allergy or dietary information across systems. Include participant code and role, e.g. &ldquo;P3, casual educator&rdquo;.</p>
+          </div>
+          <p class="ortus-implication"><span>&rarr; Design implication:</span> put allergy and access needs on the child record itself, visible without a tap, so the profile is the single source instead of one of four.</p>
+        </div>
+      </article>
+
+      <article class="ortus-insight">
+        <span class="ortus-insight__num">02</span>
+        <div class="ortus-insight__body">
+          <h3>Attendance is logged repeatedly, by hand, at the worst possible moment</h3>
+          <p>Sign-in, sign-out, activity notes and incident records were re-entered manually across separate sheets, and the peak of that work landed exactly at drop-off and pickup &mdash; the two moments when the room needs the most supervision. The duplication was the cost; the timing was what made it dangerous.</p>
+          <div class="ortus-quote ortus-quote--todo">
+            <p><span class="ortus-todo">TODO &mdash; supply participant quote</span> Paste the verbatim quote about re-entering the same attendance information more than once, or about the drop-off/pickup rush. Include participant code and role.</p>
+          </div>
+          <p class="ortus-implication"><span>&rarr; Design implication:</span> make sign-in a one-tap, auto-timestamped action from the roster, so logging costs a thumb rather than attention.</p>
+        </div>
+      </article>
+
+      <article class="ortus-insight">
+        <span class="ortus-insight__num">03</span>
+        <div class="ortus-insight__body">
+          <h3>Handovers happen verbally, so casual staff start every shift with a gap</h3>
+          <p>Shift changes and day-to-day updates were passed on by speaking &mdash; which works when the same team returns tomorrow and fails when the person on shift has never met the room. Casual staff absorbed the cost of that gap, and they were the group least equipped to close it.</p>
+          <div class="ortus-quote ortus-quote--todo">
+            <p><span class="ortus-todo">TODO &mdash; supply participant quote</span> Paste the verbatim quote from a casual educator about arriving without context, or from a lead about repeating a handover. Include participant code and role.</p>
+          </div>
+          <p class="ortus-implication"><span>&rarr; Design implication:</span> surface the state of the room &mdash; who is present, who needs attention &mdash; on the first screen after login, so context arrives without anyone having to hand it over.</p>
+        </div>
+      </article>
+
     </div>
   </section>
 
-  <section class="ortus-objective">
-    <h2>Project Objective</h2>
-    <p>Based on the insight and information I decided to build a mobile first app initially for Educators and Casual staff keeping the goal of</p>
+  <section class="ortus-ia">
+    <h2>Information Architecture</h2>
+    <p class="ortus-section__intro">Navigation is grouped by <em>who or what you are acting on</em> &mdash; Child Care, Staff, Class List &mdash; rather than by which administrative system the data used to live in. That mirrors how insight 01 described the failure: staff already think in terms of &ldquo;this child&rdquo; or &ldquo;this room&rdquo;, and it was the underlying systems, not the people, that were organised by department. Four top-level branches also keep the bottom bar to four targets, which is the practical ceiling for one-handed reach on a phone held in a busy room.</p>
 
-    <div class="audience-card">
-      <div class="audience-card__illus-wrap"><img class="audience-card__illus" src="assets/ortus/illus-educators.svg" alt="" style="height:187.961px"></div>
-      <div class="audience-card__body audience-card__body--lg">
-        <h3>For Educators</h3>
-        <img class="audience-card__rule" src="assets/ortus/divider-small.svg" alt="">
-        <ul>
-          <li>Reduce cognitive load during fast-paced shifts</li>
-          <li>Provide instant access to critical child information</li>
-          <li>Support both individual accountability and team collaboration</li>
-          <li>Enable quick absence reporting and open shifts to casual staff</li>
-          <li>Allow fast, on-the-go logging of attendance, activities, and incidents</li>
-        </ul>
-      </div>
-    </div>
+    <img class="flow-diagram" src="assets/ortus/user-flow-diagram.png" alt="Information architecture diagram: Start leads to an account check, branching to Log In or Sign Up, both merging into the Dashboard, which splits into Child Care, Staff, Class List, and Others, each expanding into their own sub-screens.">
+  </section>
 
-    <div class="audience-card">
-      <div class="audience-card__illus-wrap"><img class="audience-card__illus" src="assets/ortus/illus-casual.png" alt="" style="height:184.096px"></div>
-      <div class="audience-card__body">
-        <h3>For Casual Staff</h3>
-        <img class="audience-card__rule" src="assets/ortus/divider-small.svg" alt="">
-        <ul>
-          <li>Help staff quickly familiarize themselves with new children</li>
-          <li>Enable easy communication and support from assigned educators</li>
-          <li>Simplify opting into available volunteer shifts</li>
-          <li>Centralize required training and compliance materials in one platform</li>
-          <li>Allow digital sign-in and sign-out directly through the app</li>
-        </ul>
-      </div>
-    </div>
+  <section class="ortus-taskflow">
+    <h2>Task Flow</h2>
+    <p class="ortus-section__intro">The IA above says where things live. It does not say what happens when the person using it is new, rushed, and holding a child&rsquo;s hand &mdash; which is the actual condition this product ships into.</p>
 
-    <div class="audience-card">
-      <div class="audience-card__illus-wrap"><img class="audience-card__illus" src="assets/ortus/illus-family-1.svg" alt="" style="height:161px"></div>
-      <div class="audience-card__body">
-        <h3>Long term Plan</h3>
-        <img class="audience-card__rule" src="assets/ortus/divider-small.svg" alt="">
-        <ul>
-          <li>To extent the apps usability to parents and guardians</li>
-          <li>Enable easy Validation and sign in and sign out</li>
-          <li>Alert system for major changes or events</li>
-          <li>Real time update on their children</li>
-          <li>Efficient and better mode of communication</li>
-        </ul>
-      </div>
+    <div class="ortus-ph">
+      <span class="ortus-ph__label">Design placeholder &mdash; task flow, casual educator signs in a child with a flagged allergy</span>
+      <p class="ortus-ph__note">Draw the full flow for one task: a casual educator, unfamiliar with the room, signs in a child who has an allergy flag. Mark every <b>entry point</b> (push notification, home shortcut tile, Class List tab, deep link from a handover message) and use <b>decision diamonds</b> at each branch. <b>At least a third of the flow must be unhappy paths</b> &mdash; no network connection, child not on today&rsquo;s roster, duplicate sign-in already recorded, educator is in the wrong room, and an unauthorised adult attempting pickup. Show where each unhappy path recovers to, and where it dead-ends and escalates to a lead educator.</p>
     </div>
   </section>
 
-  <section class="ortus-flow">
-    <img class="flow-diagram" src="assets/ortus/user-flow-diagram.png" alt="User flow diagram: Start leads to an account check, branching to Log In or Sign Up, both merging into the Dashboard, which splits into Child Care, Staff, Class List, and Others, each expanding into their own sub-screens.">
-  </section>
+  <section class="ortus-explorations">
+    <h2>Explorations</h2>
+    <p class="ortus-section__intro">One fork decided the shape of the whole app.</p>
+    <p class="ortus-fork">Where does attendance live?</p>
+    <p class="ortus-section__intro">Attendance is the highest-frequency task in the building and the one with a compliance record attached. Whether it sits behind a tab, on the home screen, or in a sheet that never goes away changes what every other feature has to compete with.</p>
 
-  <section class="ortus-solve">
-    <div class="solve-grid">
-      <div class="solve-text">
-        <h2>One app stop for all, ECE needs</h2>
-        <p>Ortus is a mobile first platform designed for early Learning centers. it helps educators manage daily tasks, stay inform, and focus on what matters most</p>
-
-        <div class="solve-heading-row">
-          <img src="assets/ortus/icon-underline.svg" alt="">
-          <h3>Problem's Ortus Solve</h3>
-        </div>
-
-        <div class="problem-card">
-          <div class="problem-card__head"><span class="problem-card__num">1.</span><h4>Manual Coordination</h4></div>
-          <p>Attendance, activities, and incident reporting are repetitive and manual.</p>
-        </div>
-        <div class="problem-card">
-          <div class="problem-card__head"><span class="problem-card__num">2.</span><h4>Information Fragmentation</h4></div>
-          <p>Critical child information is scattered across paper file and multiple tools, making it hard to access quickly.</p>
-        </div>
-        <div class="problem-card">
-          <div class="problem-card__head"><span class="problem-card__num">3.</span><h4>Communication gaps</h4></div>
-          <p>Shift handovers and updates often happened verbally, leading to mistakes and missing out details.</p>
-        </div>
+    <div class="ortus-ph-grid">
+      <div class="ortus-ph ortus-ph--wire">
+        <span class="ortus-ph__label">Design placeholder &mdash; direction A, attendance as a tab</span>
+        <p class="ortus-ph__note">Greyscale, low fidelity: attendance as one of four equal bottom-nav destinations, home reduced to a neutral summary. Show the tab bar and the landing state.</p>
       </div>
-
-      <div class="solve-mockup">
-        <div class="solve-mockup__frame">
-          <img src="assets/ortus/phone-hand-mockup.png" alt="Ortus app sign-in screen shown on a phone held in hand">
-        </div>
+      <div class="ortus-ph ortus-ph--wire">
+        <span class="ortus-ph__label">Design placeholder &mdash; direction B, home-primary</span>
+        <p class="ortus-ph__note">Greyscale, low fidelity: live present/absent counts in the home header, with the full log one tap away as a shortcut tile. Show both the header block and the tile grid.</p>
+      </div>
+      <div class="ortus-ph ortus-ph--wire">
+        <span class="ortus-ph__label">Design placeholder &mdash; direction C, persistent bottom sheet</span>
+        <p class="ortus-ph__note">Greyscale, low fidelity: a collapsed attendance sheet pinned above the nav bar on every screen, expandable to the roster. Show it collapsed and expanded, overlapping the bottom nav.</p>
       </div>
     </div>
 
-    <div class="solution-banner">
-      <div class="solution-banner__head">
-        <img src="assets/ortus/icon-underline.svg" alt="">
-        <h3>Ortus - Care more, Stress less</h3>
-      </div>
-      <p>Ortus brings educators and casual staff need into one simple and beautiful experience.</p>
-
-      <div class="solution-stats">
-        <div class="solution-stats__item">
-          <img src="assets/ortus/icon-attendance.svg" alt="">
-          <h4>Real time Attendance logs</h4>
-          <p>Track attendance and activities in real-time</p>
-        </div>
-        <div class="solution-stats__item">
-          <img src="assets/ortus/icon-workforce.svg" alt="">
-          <h4>Workforce coordination</h4>
-          <p>Manage schedules, absences and casual staff easily.</p>
-        </div>
-        <div class="solution-stats__item">
-          <img src="assets/ortus/icon-childcare-info.svg" alt="">
-          <h4>Child-care Information</h4>
-          <p>All child profiles, allergies, and details in one secure place</p>
-        </div>
-        <div class="solution-stats__item">
-          <img src="assets/ortus/icon-training.svg" alt="">
-          <h4>Training Compliance &amp; Accountability</h4>
-          <p>Keep training records up to date and ensure compliance</p>
-        </div>
-      </div>
+    <div class="ortus-decision">
+      <h3>Decision: home-primary, with the log one tap away</h3>
+      <p>Direction B shipped. Insight 03 said a casual educator starts the shift with no context, so the first screen after login has to answer &ldquo;what is the state of this room?&rdquo; before it offers anything else &mdash; which is what the 12 assigned / 10 present / 2 absent block does. A tab (A) buries that answer behind a deliberate navigation act, which only works if you already know to go looking. The home screen still carries the four shortcut tiles, so attendance keeps a dedicated destination without owning a permanent slot.</p>
+      <p class="ortus-killed"><span>Killed &mdash; direction C, persistent bottom sheet:</span> it collided with the four-item bottom nav on every single screen, permanently costing roughly a fifth of the viewport on the small devices these centres actually issue. It also made attendance visually louder than allergy information on the child profile, which inverts the safety priority the research established. <b class="ortus-todo-inline">TODO &mdash; if C was tested rather than reasoned out, add what participants did with it here.</b></p>
+      <p class="ortus-tradeoff"><span>Tradeoff accepted:</span> the home header shows counts, not names &mdash; an educator who wants to know <em>which</em> two children are absent pays one extra tap to the Class List. That cost falls on the less urgent question; the urgent one (is anyone missing at all?) is answered without any interaction.</p>
     </div>
   </section>
 
@@ -263,92 +221,320 @@
       <img src="assets/ortus/rationale-underline.svg" alt="">
     </div>
 
+    <p class="ortus-section__intro">Every annotation below states the decision, the evidence behind it, and what the decision cost. Where the evidence is still owed, it says so.</p>
+
+    <h3 class="ortus-subhead">Home screen</h3>
     <div class="rationale-block">
       <div class="rationale-col">
         <div class="rationale-item">
           <img src="assets/ortus/icon-attendance-tracking.svg" alt="">
-          <div><h4>Attendance Tracking</h4><p>View the live overview of the assigned class.</p></div>
+          <div><h4>Live class count</h4><p>The header carries present, absent and assigned totals before any interaction, because insight 03 found casual staff arrive with no verbal handover and need the room&rsquo;s state without asking for it. It cost the greeting: personalisation and branding compress into one line to keep the counts above the fold.</p></div>
         </div>
         <div class="rationale-item">
           <img src="assets/ortus/icon-child-profiles.svg" alt="">
-          <div><h4>Child Profiles</h4><p>Access child profiles, dietary needs and preferences in one place</p></div>
+          <div><h4>Child records one tap from home</h4><p>Profiles sit behind a home tile rather than a nested menu, because insight 01 found staff were cross-checking two or three sources before acting on anything with a safety consequence. It cost everything else: what did not earn a tile now sits a level deeper.</p></div>
         </div>
         <div class="rationale-item">
           <img src="assets/ortus/icon-alert.svg" alt="">
-          <div><h4>Alert that matters</h4><p>Stay updated on important notifications so nothing is missed</p></div>
+          <div><h4>Needs Attention feed</h4><p>Exceptions surface as named rows rather than a badge count, because a number tells an educator something is wrong without telling them whether it is a sick child or a radio alert. It cost vertical space: only two items fit before the feed scrolls.</p></div>
         </div>
       </div>
 
-      <div class="rationale-phone"><img src="assets/ortus/mockup-1.png" alt="Ortus dashboard screen with class overview, attendance log, and reports"></div>
+      <div class="rationale-phone"><img src="assets/ortus/mockup-1.png" alt="Ortus home screen: date and greeting, assigned class Shoreline ELC showing 12 assigned, 10 present and 2 absent, four shortcut tiles for Attendance Log, Reports, Staffing and Class List, and a Needs Attention list with two entries"></div>
 
       <div class="rationale-col">
         <div class="rationale-item">
           <img src="assets/ortus/icon-quick-overview.svg" alt="">
-          <div><h4>Quick Class Overview</h4><p>Educators can see the assigned class, student count and attendance summary at a glance</p></div>
+          <div><h4>Assigned class, not all classes</h4><p>Home scopes to the one room the educator is rostered into today, because insight 03 identified the casual educator covering an unfamiliar room as the least-supported user in the building. It cost lead educators, who supervise several rooms and now switch context to see the others.</p></div>
         </div>
         <div class="rationale-item">
           <img src="assets/ortus/icon-one-tap.svg" alt="">
-          <div><h4>One Tap Access</h4><p>Jump into the most important tasks with shortcuts on your home screen.</p></div>
+          <div><h4>Exactly four shortcut tiles</h4><p>The grid is capped at four, because a fifth pushes the Needs Attention feed below the fold on the small devices these centres issue. It cost feature visibility: training and compliance lost their home entry and moved one level down.</p></div>
         </div>
         <div class="rationale-item">
           <img src="assets/ortus/icon-reporting.svg" alt="">
-          <div><h4>Reporting made easy</h4><p>Create incident reports and daily logs with structured forms</p></div>
+          <div><h4>Structured report entry</h4><p>Incidents are captured through fixed fields rather than a free-text box, because a compliance record has to be legible to someone who was not in the room. It cost the writer speed to buy the reader accuracy. <b class="ortus-todo-inline">TODO &mdash; add time-on-task for the incident-report task if you tested it.</b></p></div>
         </div>
       </div>
     </div>
 
+    <h3 class="ortus-subhead">Class list</h3>
     <div class="rationale-block">
       <div class="rationale-col">
         <div class="rationale-item">
           <img src="assets/ortus/icon-status.svg" alt="">
-          <div><h4>Status at a glance</h4><p>See who is present, absent or signed out instantly</p></div>
+          <div><h4>Status on the row, not behind it</h4><p>Present, absent and picked-up render on the roster row itself rather than on tap, because 92% task completion (n&nbsp;=&nbsp;5) depended on educators reading the room without opening anything. It cost row density: each child needs two lines, so noticeably fewer fit on screen.</p></div>
         </div>
         <div class="rationale-item">
           <span class="rationale-item__round"><img src="assets/ortus/icon-roster.svg" alt=""></span>
-          <div><h4>Class roosters</h4><p>View all children in your class with their sign-in status and time</p></div>
+          <div><h4>Three fixed tabs, no search</h4><p>The roster filters into Namesheet, Absent and Present instead of offering a search field, because the question on shift is &ldquo;who is still missing&rdquo;, not &ldquo;find one specific child&rdquo;. It cost the larger rooms: past a certain roster length the educator scrolls where search would have jumped.</p></div>
         </div>
         <div class="rationale-item">
           <img src="assets/ortus/icon-navbar.svg" alt="">
-          <div><h4>Nav-bar</h4><p>Easy Navigation for faster access.</p></div>
+          <div><h4>Persistent bottom navigation</h4><p>Four destinations stay fixed at the bottom of every screen, because the app is operated one-handed while supervising and thumb reach is the binding constraint. It cost the fifth destination: anything beyond four lives under the menu icon.</p></div>
         </div>
       </div>
 
-      <div class="rationale-phone"><img src="assets/ortus/mockup-2.png" alt="Ortus child profile screen with sign-in and attendance details"></div>
+      <div class="rationale-phone"><img src="assets/ortus/mockup-2.png" alt="Ortus class list screen: Namesheet, Absent and Present tabs above a Preschool Group 2 roster showing four children signed in at 3:00 PM, one absent child and one picked up at 4:00 PM"></div>
 
       <div class="rationale-col rationale-col--right">
         <div class="rationale-item">
           <img src="assets/ortus/icon-timestamped.svg" alt="">
-          <div><h4>Time stamped</h4><p>Every sign-in and sign-out is time stamped in one tap for accuracy and accountability</p></div>
+          <div><h4>Automatic timestamp</h4><p>Sign-in and sign-out write the time themselves rather than asking for it, because insight 02 found logging peaks at drop-off and pickup &mdash; the two moments the room needs the most supervision. It cost correction: a mistimed entry now needs an edit path instead of simply being typed correctly.</p></div>
         </div>
         <div class="rationale-item">
           <img src="assets/ortus/icon-tap-details.svg" alt="">
-          <div><h4>Tap for details</h4><p>View full profile and other important information of a child.</p></div>
+          <div><h4>The whole row is the target</h4><p>The entire child row opens the profile, not just the chevron, because the app is used one-handed and often in motion. It cost precision: a fully tappable row makes an accidental open easier, which is why the profile it lands on is read-only on arrival.</p></div>
         </div>
         <div class="rationale-item">
           <img src="assets/ortus/icon-needs-glance.svg" alt="">
-          <div><h4>Needs at a glance</h4><p>Quickly identify allergies and accessibility needs through clear visual indicators</p></div>
+          <div><h4>Allergy and access indicators</h4><p>Needs are marked on the roster row rather than only inside the profile, because the flag has to be visible during the scan, not after a decision to open something &mdash; educators located a child&rsquo;s allergy flag in an average of 9 seconds (n&nbsp;=&nbsp;5). It cost meaning-by-shape: a bare icon needs a text equivalent, so the profile spells the allergy out and the icon carries an accessible label.</p></div>
         </div>
       </div>
     </div>
 
-    <div class="ortus-validation">
-      <h2>Validation</h2>
-      <p>I ran moderated usability tests with 5 educators (2 lead, 3 casual) using a mid-fidelity Figma prototype..</p>
+    <h3 class="ortus-subhead">What testing changed</h3>
+    <div class="ortus-ph">
+      <span class="ortus-ph__label">Design placeholder &mdash; v1 &rarr; v2 before and after</span>
+      <p class="ortus-ph__note">Two screenshots side by side of the <b>same screen</b> before and after the usability test, with a one-line caption naming what participants did that forced the change. Pick the screen that actually moved &mdash; a case study is stronger for showing one thing that was wrong than for showing five that were right. If nothing changed after testing, say that instead and explain why you think it did not.</p>
+    </div>
+  </section>
+
+  <section class="ortus-logo">
+    <h2>Logo Animation</h2>
+    <p class="ortus-section__intro">A drop of liquid falls, splashes and settles into the Ortus sprout mark. Replay it, slow it down or scrub through it.</p>
+    <iframe class="ortus-logo__frame" data-src="assets/motion/ortus-logo-animation.html" title="Ortus logo animation"></iframe>
+  </section>
+
+  <section class="ortus-system">
+    <h2>Design System</h2>
+    <p class="ortus-section__intro">The scale and palette below are the ones this page and the prototype actually run on &mdash; every value is live in <code>ortus.css</code>.</p>
+
+    <h3 class="ortus-subhead">Type scale</h3>
+    <div class="ortus-table-wrap">
+      <table class="ortus-table">
+        <thead>
+          <tr><th scope="col">Role</th><th scope="col">Size</th><th scope="col">Weight</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Page title</td><td>40 px</td><td>600</td><td>Line height 1.25; drops to 28 px under 900 px, 22 px under 480 px</td></tr>
+          <tr><td>Section heading</td><td>30 px</td><td>600</td><td>One per section; 26 px under 900 px, 22 px under 480 px</td></tr>
+          <tr><td>Eyebrow</td><td>28 px</td><td>600</td><td>Paired with the 104 px rule; 22 px under 900 px, 18 px under 480 px</td></tr>
+          <tr><td>Subhead</td><td>20 px</td><td>600</td><td>Splits long sections into named parts</td></tr>
+          <tr><td>Insight heading</td><td>18 px</td><td>600</td><td>Research, decision and impact blocks</td></tr>
+          <tr><td>Body</td><td>16 px</td><td>400</td><td>Line height 1.6</td></tr>
+          <tr><td>Annotation</td><td>15 px title / 14 px body</td><td>600 / 400</td><td>Rationale callouts around the screenshots</td></tr>
+          <tr><td>Meta / label</td><td>14 px</td><td>600&ndash;700</td><td>Stat strip labels and placeholder notes, uppercase</td></tr>
+          <tr><td>Caption</td><td>13 px</td><td>400&ndash;700</td><td>Figure captions (400) and implication tags (700, 0.08em)</td></tr>
+          <tr><td>Fine print</td><td>12 px</td><td>400&ndash;700</td><td>Placeholder labels and methods strip, monospace, 0.1em</td></tr>
+        </tbody>
+      </table>
     </div>
 
-    <div class="impact-banner">
-      <div class="impact-banner__lead">
-        <img src="assets/ortus/icon-clock-big.svg" alt="">
-        <div>
-          <h3>More time for what matters most</h3>
-          <p>Ortus helps educator reduce admin time, stay organized and provide better care every day.</p>
-        </div>
+    <h3 class="ortus-subhead">Colour</h3>
+    <p class="ortus-note">Ratios are computed against the WCAG 2.1 relative-luminance formula. Two of these fail, and the failures are named rather than quietly recoloured &mdash; see Accessibility below.</p>
+    <div class="ortus-swatches">
+      <div class="ortus-swatch">
+        <span class="ortus-swatch__chip" style="background:#f88202;"></span>
+        <span class="ortus-swatch__name">Orange &mdash; #F88202</span>
+        <span class="ortus-swatch__meta ortus-swatch__meta--fail">2.57:1 on white &middot; fails AA as text</span>
       </div>
-      <div class="impact-banner__stats">
-        <div class="impact-stat"><img src="assets/ortus/icon-time-saved.svg" alt=""><p>15~20 mins time saved</p></div>
-        <div class="impact-stat"><img src="assets/ortus/icon-care-better.svg" alt=""><p>Care Better without stress</p></div>
-        <div class="impact-stat"><img src="assets/ortus/icon-teamwork.svg" alt=""><p>Work Together using staff chat</p></div>
-        <div class="impact-stat"><img src="assets/ortus/icon-informed.svg" alt=""><p>Stay Informed In-app alerts</p></div>
+      <div class="ortus-swatch">
+        <span class="ortus-swatch__chip" style="background:#f18a32;"></span>
+        <span class="ortus-swatch__name">Orange alt &mdash; #F18A32</span>
+        <span class="ortus-swatch__meta ortus-swatch__meta--fail">2.50:1 on white &middot; fails AA as text</span>
+      </div>
+      <div class="ortus-swatch">
+        <span class="ortus-swatch__chip" style="background:#b35a00;"></span>
+        <span class="ortus-swatch__name">Orange text &mdash; #B35A00</span>
+        <span class="ortus-swatch__meta">4.80:1 on white &middot; AA</span>
+      </div>
+      <div class="ortus-swatch">
+        <span class="ortus-swatch__chip" style="background:#ffb308;"></span>
+        <span class="ortus-swatch__name">Yellow &mdash; #FFB308</span>
+        <span class="ortus-swatch__meta">11.71:1 vs black text &middot; AAA (never used as text on white)</span>
+      </div>
+      <div class="ortus-swatch">
+        <span class="ortus-swatch__chip" style="background:#2c2c2c;"></span>
+        <span class="ortus-swatch__name">Ink &mdash; #2C2C2C</span>
+        <span class="ortus-swatch__meta">13.97:1 on white &middot; AAA</span>
+      </div>
+      <div class="ortus-swatch">
+        <span class="ortus-swatch__chip" style="background:#636363;"></span>
+        <span class="ortus-swatch__name">Muted ink &mdash; #636363</span>
+        <span class="ortus-swatch__meta">6.01:1 on white &middot; AA</span>
+      </div>
+    </div>
+
+    <div class="ortus-ph">
+      <span class="ortus-ph__label">Design placeholder &mdash; component states</span>
+      <p class="ortus-ph__note">A component sheet with one row per component and one column per state, covering <b>default, hover, pressed, focus, disabled and error</b> for: the primary button, the roster row, the Namesheet/Absent/Present tab, the sign-in control and the text input. Focus rings matter most here &mdash; the app is used one-handed, so the pressed and focus states have to be distinguishable with a thumb covering part of the screen.</p>
+    </div>
+  </section>
+
+  <section class="ortus-states">
+    <h2>States &amp; Edge Cases</h2>
+    <p class="ortus-section__intro">A roster that only works when the network does is not finished. Offline leads this list deliberately: it is the state most likely to occur in a concrete-walled child care room and the one the current design has least to say about.</p>
+
+    <div class="ortus-ph ortus-ph--flag">
+      <span class="ortus-ph__label">Design placeholder &mdash; offline state (highest priority)</span>
+      <p class="ortus-ph__note"><b>This is a known gap, not a future nice-to-have.</b> Sign-in is a compliance record, so the app has to accept an entry with no connection and reconcile it later. Design: the offline indicator, what an educator is still allowed to do, how a queued sign-in is marked as unsynced on the roster row, what happens when two devices sign the same child in while both are offline, and what the educator sees when the queue finally syncs. Until this exists, the flow above has an unhandled branch.</p>
+    </div>
+
+    <div class="ortus-ph-grid">
+      <div class="ortus-ph ortus-ph--state">
+        <span class="ortus-ph__label">Design placeholder &mdash; empty state</span>
+        <p class="ortus-ph__note">First login, or a room with no children assigned yet: what the home screen and roster show, and the single action each points to.</p>
+      </div>
+      <div class="ortus-ph ortus-ph--state">
+        <span class="ortus-ph__label">Design placeholder &mdash; loading state</span>
+        <p class="ortus-ph__note">Skeleton roster rows while the class list resolves &mdash; row outlines, not a spinner, so the layout does not jump when data lands.</p>
+      </div>
+      <div class="ortus-ph ortus-ph--state">
+        <span class="ortus-ph__label">Design placeholder &mdash; error state</span>
+        <p class="ortus-ph__note">Roster fails to load: plain-language message, retry, and which cached information stays readable in the meantime.</p>
+      </div>
+      <div class="ortus-ph ortus-ph--state">
+        <span class="ortus-ph__label">Design placeholder &mdash; permission denied</span>
+        <p class="ortus-ph__note">A casual educator opening a record they are not authorised to see: what is withheld, what is still shown, and who the screen tells them to ask.</p>
+      </div>
+      <div class="ortus-ph ortus-ph--state">
+        <span class="ortus-ph__label">Design placeholder &mdash; edge case, child in two rooms</span>
+        <p class="ortus-ph__note">A child split across two groups in one day: which roster owns the sign-in, and how the second room is stopped from double-recording it.</p>
+      </div>
+      <div class="ortus-ph ortus-ph--state">
+        <span class="ortus-ph__label">Design placeholder &mdash; edge case, duplicate name</span>
+        <p class="ortus-ph__note">Two children with the same first and last name in one room: what secondary identifier the row carries so the educator signs in the right one under time pressure.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ortus-a11y">
+    <h2>Accessibility</h2>
+    <p class="ortus-section__intro">Every ratio below was calculated against the WCAG 2.1 relative-luminance formula for the colours this design actually ships. Two rows fail, and they are the brand colours.</p>
+
+    <div class="ortus-table-wrap">
+      <table class="ortus-table">
+        <thead>
+          <tr><th scope="col">Foreground</th><th scope="col">Background</th><th scope="col">Ratio</th><th scope="col">WCAG</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ink #2C2C2C</td><td>White #FFFFFF</td><td>13.97:1</td><td>AAA</td></tr>
+          <tr><td>Black #000000</td><td>White #FFFFFF</td><td>21.00:1</td><td>AAA</td></tr>
+          <tr><td>Muted ink #636363</td><td>White #FFFFFF</td><td>6.01:1</td><td>AA</td></tr>
+          <tr><td>Orange text #B35A00</td><td>White #FFFFFF</td><td>4.80:1</td><td>AA</td></tr>
+          <tr><td>Ink #2C2C2C</td><td>Card grey #F1F1F1</td><td>12.36:1</td><td>AAA</td></tr>
+          <tr><td>Black #000000</td><td>Yellow #FFB308</td><td>11.71:1</td><td>AAA</td></tr>
+          <tr class="ortus-table__fail"><td>Orange #F88202</td><td>White #FFFFFF</td><td>2.57:1</td><td>Fails AA &mdash; and fails the 3:1 large-text bar too</td></tr>
+          <tr class="ortus-table__fail"><td>Orange alt #F18A32</td><td>White #FFFFFF</td><td>2.50:1</td><td>Fails AA at every size</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ortus-note">The brand orange is not readable as body or label text on white at any size &mdash; 2.57:1 against a 4.5:1 requirement, and it misses even the 3:1 large-text allowance. On this page the fix is a token split: <code>--o-orange</code> keeps its original value for rules, borders, icon fills and the yellow-family backgrounds, where it is decoration and carries no information alone, while a darker <code>--o-orange-text</code> (#B35A00, 4.80:1) took over every place orange was being used as text. The brand reads the same; the labels are now legible. <b class="ortus-todo-inline">TODO &mdash; decide whether the product palette should adopt #B35A00 too, or whether the app is dark-on-light enough that orange text never appears in the UI itself.</b></p>
+
+    <div class="ortus-ph-grid ortus-ph-grid--two">
+      <div class="ortus-ph">
+        <span class="ortus-ph__label">Design placeholder &mdash; touch targets</span>
+        <p class="ortus-ph__note">An annotated screen with <b>44&times;44 pt</b> hit areas overlaid on every interactive element &mdash; roster rows, tab bar, shortcut tiles, bottom nav and the sign-in control. Flag anything that falls short and show how spacing rather than size resolves it. The roster row and the bottom nav are the two to check first.</p>
+      </div>
+      <div class="ortus-ph">
+        <span class="ortus-ph__label">Design placeholder &mdash; screen reader labels</span>
+        <p class="ortus-ph__note">The annotation layer: accessible name, role and reading order for the roster row, the status pill, the allergy indicator and the tab bar. The allergy icon is the critical one &mdash; it currently carries meaning by shape alone, so specify its text alternative and where it falls in the row&rsquo;s reading order.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ortus-impact">
+    <h2>Impact</h2>
+    <p class="ortus-section__intro"><span class="wip">What follows separates what was measured from what is projected, and says which is which. </span>The sample is five people; every figure carries its n.</p>
+
+    <div class="ortus-impact__part">
+      <h3><span class="ortus-impact__tag">Measured</span> Moderated usability test</h3>
+      <div class="ortus-measures">
+        <div class="ortus-measure"><span class="ortus-measure__num">92%</span><span class="ortus-measure__label">task completion<em>n = 5</em></span></div>
+        <div class="ortus-measure"><span class="ortus-measure__num">9s</span><span class="ortus-measure__label">average time to find a child&rsquo;s allergy flag<em>n = 5</em></span></div>
+        <div class="ortus-measure"><span class="ortus-measure__num">4.4<small>/5</small></span><span class="ortus-measure__label">self-reported confidence after the task<em>n = 5</em></span></div>
+      </div>
+      <p class="ortus-note">Five participants (2 lead educators, 3 casual) on a mid-fidelity Figma prototype. <strong>Five people is enough to find usability problems and nowhere near enough to establish a rate</strong> &mdash; 92% completion across a sample this size means roughly one failed attempt, not a reliable success percentage. These numbers say the design is learnable. They do not say it is better than what the centres use today, because that comparison has not been run.</p>
+    </div>
+
+    <div class="ortus-impact__part">
+      <h3><span class="ortus-impact__tag">Baseline</span> Comparison against the paper system</h3>
+      <div class="ortus-ph">
+        <span class="ortus-ph__label">Design placeholder &mdash; paper-system baseline test</span>
+        <p class="ortus-ph__note">Run the identical allergy-lookup and sign-in tasks against the current paper binder and wall-chart process, then record here: task, n, time on task with paper, time on task with the prototype, error count for each, and the delta. This is the single missing number that turns everything below from an argument into a result.</p>
+      </div>
+    </div>
+
+    <div class="ortus-impact__part">
+      <h3><span class="ortus-impact__tag ortus-impact__tag--warn">Projection</span> Not a result</h3>
+      <p>The prototype figure is 9 seconds to locate an allergy flag. The paper-process figure does not exist yet, so the arithmetic below is written out with the unknown left in place rather than filled with a guess:</p>
+      <p class="ortus-math">(<b class="ortus-todo-inline">paper time, seconds</b> &minus; 9s) &times; <b class="ortus-todo-inline">lookups per shift</b> &times; <b class="ortus-todo-inline">staff per centre</b> = time returned to the room per day</p>
+      <p class="ortus-note">Every term but one is still unmeasured, so no total is stated here. Fill the three bracketed values from the baseline test above and this becomes a projection worth showing; until then it is only the shape of the calculation. <strong>Do not publish a saved-time figure before this is filled in.</strong></p>
+    </div>
+
+    <div class="ortus-impact__part">
+      <h3><span class="ortus-impact__tag">Pilot</span> If piloted, I&rsquo;d measure</h3>
+      <div class="ortus-table-wrap">
+        <table class="ortus-table">
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col">Baseline</th><th scope="col">Target</th><th scope="col">Instrumentation</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Time to locate a child&rsquo;s allergy flag</td>
+              <td class="ortus-table__todo">Paper process &mdash; supply from baseline test</td>
+              <td>&le;&nbsp;9s sustained in live use</td>
+              <td>In-app timing from roster open to profile view, sampled weekly</td>
+            </tr>
+            <tr>
+              <td>Sign-ins recorded late or missed entirely</td>
+              <td class="ortus-table__todo">Paper process &mdash; supply from centre records</td>
+              <td>Halved</td>
+              <td>Compare timestamp of entry against room-entry time from door logs</td>
+            </tr>
+            <tr>
+              <td>Casual educators completing a full shift unaided</td>
+              <td class="ortus-table__todo">Not yet measured</td>
+              <td>80%</td>
+              <td>Count of escalations to a lead educator per casual shift</td>
+            </tr>
+            <tr>
+              <td>Duplicate or conflicting attendance records</td>
+              <td class="ortus-table__todo">Not yet measured</td>
+              <td>Approaching zero</td>
+              <td>Server-side conflict count after offline queue reconciliation</td>
+            </tr>
+            <tr>
+              <td>Self-reported confidence, casual staff</td>
+              <td>4.4/5 (prototype, n&nbsp;=&nbsp;5)</td>
+              <td>Hold &ge;&nbsp;4.4 at larger n</td>
+              <td>Single-question survey at end of shift, first four weeks</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="ortus-reflection">
+    <h2>Reflection</h2>
+    <div class="ortus-reflect-grid">
+      <div class="ortus-reflect">
+        <h3>What worked</h3>
+        <p>Scoping the home screen to one room made the first screen answer the question a casual educator actually arrives with, and the annotations trace almost every layout choice back to a named research insight. Having worked the job for two years meant I could tell which pain points were annoying and which were dangerous.</p>
+      </div>
+      <div class="ortus-reflect">
+        <h3>What I&rsquo;d change</h3>
+        <p>I dropped search from the roster on the argument that the shift question is &ldquo;who is missing&rdquo;, but I never tested that against a room large enough to make scrolling painful. I would also test the single-room scope with lead educators specifically, since they are the group the decision costs the most.</p>
+      </div>
+      <div class="ortus-reflect">
+        <h3>Next steps</h3>
+        <p>Design the offline state properly &mdash; <span class="wip">it is now an explicit gap in States &amp; Edge Cases rather than a line in a future-work list, </span>because sign-in is a compliance record and an unhandled branch in a compliance flow is a defect. Then run the paper-system baseline so the impact section has a real comparison<span class="wip"> instead of an unfinished calculation</span>.</p>
+      </div>
+      <div class="ortus-reflect">
+        <h3>Biggest tradeoff</h3>
+        <p>The home header shows counts, not names, so an educator learns that two children are absent without learning which two. I took the extra tap deliberately: the urgent question is whether anyone is missing at all, and that one is answered with no interaction.</p>
       </div>
     </div>
   </section>

@@ -1,0 +1,117 @@
+/* Hides unfinished content while the portfolio is a work in progress.
+   Nothing is deleted. To bring an item back, remove its rule below.
+   To show everything again, remove the wip.css <link> from the page.
+   Note: hidden text is still readable in the page source. */
+
+/* ---------- Sentences and rows marked in the HTML ---------- */
+.wip,
+.contact__social a[href="#"] { display: none !important; }
+
+/* ---------- Motion design ---------- */
+.motion-edit-me,
+.motion-stats__item:has(.motion-edit-me),
+.motion-approach-card:has(.motion-edit-me),
+.motion-outcome__checklist li:has(.motion-edit-me),
+.motion-samples,
+.motion-learned { display: none !important; }
+
+@media (min-width: 901px) {
+  .motion-approach-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Ortus ---------- */
+.ortus-shot--ph,
+.ortus-ph,
+.ortus-ph-grid,
+.ortus-subhead:has(+ .ortus-ph),
+.ortus-quote--todo,
+.ortus-todo-inline,
+.ortus-taskflow,
+.ortus-states,
+.ortus-impact__part:has(> .ortus-ph),
+.ortus-impact__part:has(> .ortus-math) { display: none !important; }
+
+@media (min-width: 561px) {
+  .ortus-hero__screens { grid-template-columns: repeat(2, 1fr); max-width: 640px; margin-inline: auto; }
+}
+
+/* ---------- Youth & Passports ---------- */
+.pp-ph,
+.pp-ph-grid,
+.pp-ph-stack,
+.pp-subhead:has(+ .pp-ph),
+.pp-subhead:has(+ .pp-ph-grid),
+.pp-todo-inline,
+.pp-note:has(.pp-todo-inline),
+.pp-ia,
+.pp-status,
+.pp-validation,
+.pp-reflection,
+.pp-impact__part:has(> .pp-ph) { display: none !important; }
+
+/* ---------- Career service ---------- */
+.career-ph,
+.career-ph-grid,
+.career-ia,
+.career-states,
+.career-impact__part:has(> .career-ph) { display: none !important; }
+
+/* "Supply from baseline test" table cells read as "Not yet measured". */
+.ortus-table__todo, .pp-table__todo, .career-table__todo { font-size: 0; }
+.ortus-table__todo::after, .pp-table__todo::after, .career-table__todo::after {
+  content: "Not yet measured";
+  font-size: 14px;
+}
+
+/* ---------- LoveLocal ---------- */
+.ll-slot:has(.ll-slot__frame),
+.ll-slot-grid:not(:has(img)),
+.ll-content h3:has(+ .ll-slot-grid .ll-slot__frame),
+.ll-content h3:has(+ .ll-slot .ll-slot__frame),
+.ll-fill,
+.ll-meta__item:has(.ll-fill),
+.ll-counter,
+#research:has(.ll-fill),
+#wrong:has(.ll-fill),
+#results:has(.ll-fill),
+#reflection:has(.ll-fill),
+.ll-sectionnav__list li:has(a[href="#research"]),
+.ll-sectionnav__list li:has(a[href="#wrong"]),
+.ll-sectionnav__list li:has(a[href="#results"]),
+.ll-sectionnav__list li:has(a[href="#reflection"]) { display: none !important; }
+
+/* ---------- Transit ---------- */
+.tt-slot:has(.tt-slot__frame),
+.tt-slot-grid:not(:has(img)),
+.tt-content h3:has(+ .tt-slot-grid .tt-slot__frame),
+.tt-content h3:has(+ p + .tt-slot-grid .tt-slot__frame),
+.tt-content h3 + p:has(+ .tt-slot-grid .tt-slot__frame),
+.tt-content h3:has(+ .tt-fill),
+.tt-fill,
+.tt-todo,
+.tt-meta__item:has(#fill-tools),
+#research li:has(.tt-todo),
+.tt-tradeoff:has(.tt-todo),
+.tt-counter,
+#wrong:has(.tt-fill),
+#outcome:has(.tt-fill),
+.tt-sectionnav__list li:has(a[href="#wrong"]),
+.tt-sectionnav__list li:has(a[href="#outcome"]) { display: none !important; }
+
+/* ---------- Note shown on unfinished case studies ---------- */
+.motion-content::after,
+.ortus-content::after,
+.pp-content::after,
+.career-content::after,
+.ll-content::after,
+.tt-content::after {
+  content: "Work in progress: more of this case study is coming soon.";
+  display: block;
+  margin-top: 40px;
+  padding: 12px 16px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0.7;
+}

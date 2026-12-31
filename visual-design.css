@@ -279,31 +279,25 @@
 
 /* ---------- Motion (click-to-play) ---------- */
 
-.vd-motion-wrap { max-width: 640px; }
+/* Two separate cards, stacked in one column rather than side by side —
+   deliberately not the auto-fit grid used elsewhere on this page. */
 
-.vd-video-card { background: var(--surface); border-radius: var(--r-card); padding: 12px; box-shadow: var(--shadow); }
-
-/* Same carousel shell as the poster pair, just widescreen — the reel and
-   the explainer sample share this one slot instead of sitting in two
-   separate cards. */
-
-.vd-carousel--video { aspect-ratio: 16 / 9; background: var(--ink); }
-
-.vd-carousel--video .vd-video-card__frame {
-  position: absolute;
-  inset: 0;
-  aspect-ratio: auto;
-  border-radius: 0;
-  display: none;
+.vd-motion-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
 }
 
-.vd-carousel--video .vd-video-card__frame.is-active { display: block; }
+.vd-video-card { background: var(--surface); border-radius: var(--r-card); padding: 12px; box-shadow: var(--shadow); }
 
 .vd-video-card__frame {
   position: relative;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-image);
   overflow: hidden;
+  background: var(--ink);
   cursor: pointer;
 }
 

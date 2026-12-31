@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android UI — faithful coded recreation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap');
+:root{font-family:Roboto,"Arial",sans-serif;color:#fff;background:#d8cfcb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#f0e8e3 0,#d9d0cc 68%,#c9c0bd 100%)}
+.scene{width:100%;display:flex;justify-content:center;align-items:center;gap:clamp(34px,4.7vw,72px);padding:42px 24px}
+.device{position:relative;width:442px;height:920px;zoom:var(--fit,1);padding:9px;border-radius:49px;background:linear-gradient(110deg,#101010,#292929 12%,#050505 40%,#242424 82%,#080808);border:1px solid #080808;box-shadow:0 28px 48px #30292755,0 5px 9px #0005,inset 0 0 0 2px #777;flex:none}
+.screen{height:100%;width:100%;position:relative;overflow:hidden;border-radius:38px;background:#9c9696}
+.wallpaper{position:absolute;inset:0;overflow:hidden;background:linear-gradient(145deg,#737987 0%,#96949a 39%,#c7b5aa 65%,#d5b28f 100%)}
+.wallpaper:before{content:"";position:absolute;right:-1%;top:36%;width:24%;height:64%;background:linear-gradient(90deg,#bba48f,#dfc6aa 42%,#bca58f);clip-path:polygon(0 13%,100% 0,100% 100%,0 100%);box-shadow:-10px 0 25px #4a403a33}
+.wallpaper:after{content:"";position:absolute;right:-12%;bottom:-8%;width:68%;height:52%;background:
+radial-gradient(ellipse at 18% 72%,#313b29 0 7%,transparent 7.5%),radial-gradient(ellipse at 34% 48%,#4b5538 0 8%,transparent 8.5%),radial-gradient(ellipse at 53% 67%,#293522 0 10%,transparent 10.5%),radial-gradient(ellipse at 72% 42%,#455039 0 9%,transparent 9.5%),radial-gradient(ellipse at 86% 76%,#252e20 0 11%,transparent 11.5%),radial-gradient(ellipse at 45% 90%,#566044 0 12%,transparent 12.5%),radial-gradient(ellipse at 22% 25%,#465039 0 8%,transparent 8.5%);
+filter:blur(1.8px);opacity:.98}
+.wallpaper .building-shadow{position:absolute;left:-14%;top:57%;width:70%;height:47%;background:linear-gradient(120deg,#5b514b,#8e7869);clip-path:polygon(0 0,100% 0,56% 100%,0 100%);opacity:.65}
+.status{position:absolute;z-index:4;top:20px;left:25px;right:25px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:500;text-shadow:0 1px 3px #3335}
+.status-icons{display:flex;align-items:center;gap:5px}.status-icons svg{display:block;width:16px;height:14px;fill:white}
+.camera{position:absolute;z-index:6;top:13px;left:50%;transform:translateX(-50%);width:21px;height:21px;border-radius:50%;background:#08090b;border:3px solid #33363b;box-shadow:inset 0 0 0 2px #111}
+.clock-lock{position:absolute;z-index:2;top:13.5%;width:100%;text-align:center}.lock{width:22px;height:25px;margin:0 auto 23px;display:block}.time{font-size:102px;font-weight:300;letter-spacing:-5px;line-height:1}.date{font-size:23px;margin-top:13px;font-weight:400}
+.notifications{position:absolute;z-index:3;top:37.5%;left:18px;right:18px;display:grid;gap:8px}
+.notification{height:80px;border-radius:24px;background:rgba(244,238,233,.83);color:#111;padding:13px 16px;display:flex;align-items:center;gap:13px;backdrop-filter:blur(18px);box-shadow:0 4px 12px #342b2512}
+.notification .copy{flex:1;min-width:0}.notification .heading{font-size:15px;font-weight:500;margin-bottom:5px}.notification .body{font-size:14px;white-space:nowrap}.notification .when{font-size:12px;align-self:flex-start;margin-top:7px}
+.app-icon{width:43px;height:43px;display:grid;place-items:center;flex:none;border-radius:13px;overflow:hidden}.app-icon svg{width:100%;height:100%;display:block}
+.lock-shortcuts{position:absolute;z-index:3;bottom:44px;left:39px;right:39px;display:flex;justify-content:space-between}.round-shortcut{height:63px;width:63px;border-radius:50%;display:grid;place-items:center;background:#211f1c99;backdrop-filter:blur(8px)}.round-shortcut svg{width:27px;height:27px;stroke:#fff;fill:none;stroke-width:2}
+.gesture{position:absolute;z-index:8;bottom:11px;left:50%;transform:translateX(-50%);width:112px;height:4px;background:#fff;border-radius:10px}
+.search{position:absolute;z-index:3;top:11.3%;left:7.3%;right:7.3%;height:57px;border-radius:30px;background:rgba(250,250,250,.91);display:flex;align-items:center;padding:0 15px;gap:13px;box-shadow:0 3px 10px #24242412}.search svg{width:25px;height:25px}.search .google{width:29px;height:29px}.search .grow{flex:1}
+.home-time{position:absolute;z-index:3;top:24.4%;width:100%;text-align:center}.home-time .time{font-size:88px;letter-spacing:-4px}.weather{font-size:19px;margin-top:14px}.weather .sun{font-size:19px}
+.apps{position:absolute;z-index:3;top:53.8%;left:6.2%;right:6.2%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:3px;row-gap:25px;text-align:center;align-items:start}.app{min-width:0;display:flex;align-items:center;flex-direction:column;gap:7px;font-size:13px;line-height:1.15;font-weight:400;text-shadow:0 1px 3px #2229;white-space:nowrap}.app .app-icon{width:55px;height:55px;border-radius:16px;box-shadow:0 2px 5px #16161618}.app .app-icon svg{width:100%;height:100%;display:block}
+.dots{position:absolute;z-index:3;bottom:17.1%;left:0;right:0;display:flex;justify-content:center;gap:9px}.dot{height:7px;width:7px;border-radius:50%;background:#ffffff75}.dot.active{background:#fff}
+.dock{position:absolute;z-index:3;bottom:4.1%;left:6.1%;right:6.1%;height:94px;border-radius:32px;background:rgba(239,233,227,.67);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:space-evenly}.dock .app-icon{height:59px;width:59px;border-radius:18px;background:#f7f7f7}
+@media(max-width:760px){.scene{flex-direction:column;gap:28px}}
+/* shown in the portfolio overlay: let the page behind show through */
+.embed,.embed body{background:transparent}
+</style>
+</head>
+<body>
+<main class="scene">
+<!-- reusable brand and system SVG symbols -->
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffb52e"/><stop offset=".48" stop-color="#f02d72"/><stop offset="1" stop-color="#7842d5"/></linearGradient>
+<linearGradient id="photos" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4285f4"/><stop offset="1" stop-color="#34a853"/></linearGradient>
+</defs></svg>
+<section class="device" aria-label="Android lock screen">
+<div class="screen"><div class="wallpaper"><i class="building-shadow"></i></div><div class="camera"></div>
+<div class="status"><span>Rogers</span><span class="status-icons">
+<svg viewBox="0 0 18 14"><path d="M1 13V9h3v4zm5 0V6h3v7zm5 0V3h3v10z"/></svg>
+<svg viewBox="0 0 18 14"><path d="M1 4Q9-2 17 4L9 13z"/></svg>
+<svg viewBox="0 0 22 14"><rect x="1" y="2" width="17" height="10" rx="2" fill="none" stroke="white" stroke-width="1.5"/><path d="M20 5v4" stroke="white" stroke-width="2"/></svg></span></div>
+<div class="clock-lock"><svg class="lock" viewBox="0 0 24 28" fill="white"><path d="M6 11V8a6 6 0 0 1 12 0v3h1.5A2.5 2.5 0 0 1 22 13.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 24.5v-11A2.5 2.5 0 0 1 4.5 11H6zm2.5 0h7V8a3.5 3.5 0 0 0-7 0v3z"/></svg><div class="time">9:24</div><div class="date">Mon, Apr 28</div></div>
+<div class="notifications">
+<div class="notification"><div class="app-icon"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="url(#ig)"/><rect x="10" y="10" width="28" height="28" rx="8" fill="none" stroke="white" stroke-width="3.2"/><circle cx="24" cy="24" r="7" fill="none" stroke="white" stroke-width="3.2"/><circle cx="33" cy="15" r="2" fill="white"/></svg></div><div class="copy"><div class="heading">Instagram</div><div class="body">2 new messages</div></div><div class="when">now</div></div>
+<div class="notification"><div class="app-icon"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#fff"/><path d="M10 8h28v8H10z" fill="#4285f4"/><path d="M10 16h28v24H10z" fill="#fff" stroke="#ddd"/><text x="24" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#4285f4">31</text><path d="M10 16h28" stroke="#34a853" stroke-width="3"/></svg></div><div class="copy"><div class="heading">Reminder</div><div class="body">Team sync – 10:00 AM</div></div><div class="when">36m ago</div></div>
+</div>
+<div class="lock-shortcuts"><div class="round-shortcut"><svg viewBox="0 0 24 24"><path d="M9 3h6v5l-1 2v10a2 2 0 0 1-4 0V10L9 8zM9 6h6"/></svg></div><div class="round-shortcut"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/></svg></div></div><div class="gesture"></div>
+</div></section>
+<section class="device" aria-label="Android home screen">
+<div class="screen"><div class="wallpaper"><i class="building-shadow"></i></div><div class="camera"></div>
+<div class="status"><span>9:24</span><span class="status-icons"><svg viewBox="0 0 18 14"><path d="M1 13V9h3v4zm5 0V6h3v7zm5 0V3h3v10z"/></svg><svg viewBox="0 0 18 14"><path d="M1 4Q9-2 17 4L9 13z"/></svg><svg viewBox="0 0 22 14"><rect x="1" y="2" width="17" height="10" rx="2" fill="none" stroke="white" stroke-width="1.5"/><path d="M20 5v4" stroke="white" stroke-width="2"/></svg></span></div>
+<div class="search"><svg class="google" viewBox="0 0 48 48"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.8a12 12 0 0 1 0-7.6V15H5.8a20 20 0 0 0 0 18z"/><path fill="#EA4335" d="M24 11.8c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.8 29.5 4 24 4A20 20 0 0 0 5.8 15l6.8 5.2c1.6-4.8 6.1-8.4 11.4-8.4z"/></svg><span class="grow"></span><svg viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2.5"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zM6 11a6 6 0 0 0 12 0M12 17v4m-4 0h8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2.2"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="12" r="4"/><path d="m15 9 5-5"/></svg></div>
+<div class="home-time"><div class="time">9:24</div><div class="weather">Mon, Apr 28&nbsp; <span class="sun">🌤</span>&nbsp;18°C</div></div>
+<div class="apps">
+<div class="app"><div class="app-icon"><svg viewBox="0 0 60 60"><rect width="60" height="60" rx="17" fill="url(#ig)"/><rect x="12" y="12" width="36" height="36" rx="11" fill="none" stroke="white" stroke-width="4"/><circle cx="30" cy="30" r="9" fill="none" stroke="white" stroke-width="4"/><circle cx="42" cy="18" r="2.5" fill="white"/></svg></div>Instagram</div>
+<div class="app"><div class="app-icon" style="background:#08090b"><svg viewBox="0 0 60 60"><rect width="60" height="60" rx="17" fill="#08090b"/><text x="30" y="39" fill="white" text-anchor="middle" font-size="27" font-weight="700" font-family="Arial">Bē</text></svg></div>Behance</div>
+<div class="app"><div class="app-icon"><svg viewBox="0 0 60 60"><rect width="60" height="60" rx="17" fill="#0a76b7"/><path fill="white" d="M12 24h7v23h-7zM12 15h7v6h-7zM23 24h7v3c2-3 5-4 8-4 7 0 9 4 9 11v13h-7V35c0-4-1-6-4-6-4 0-6 3-6 7v11h-7z"/></svg></div>LinkedIn</div>
+<div class="app"><div class="app-icon"><svg viewBox="0 0 60 60"><rect width="60" height="60" rx="17" fill="#fff"/><g transform="translate(30 30)" stroke-linecap="round" stroke-linejoin="round"><path d="M0-20C-6-20-10-14-10-8v8h10z" fill="#4285f4"/><path d="M20 0C20-6 14-10 8-10H0v10z" fill="#34a853"/><path d="M0 20C6 20 10 14 10 8V0H0z" fill="#fbbc04"/><path d="M-20 0C-20 6-14 10-8 10H0V0z" fill="#ea4335"/><circle r="5.5" fill="#fff"/></g></svg></div>Gallery</div>
+<div class="app"><div class="app-icon"><svg viewBox="0 0 60 60"><rect width="60" height="60" rx="17" fill="#f5f8ff"/><path d="M30 10C18.4 10 9 18 9 28.1c0 5.2 2.5 9.9 6.7 13.2L14 51l11.2-5.1c1.6.3 3.2.5 4.8.5 11.6 0 21-8.1 21-18.2S41.6 10 30 10z" fill="#4285f4"/><path d="M19 25h22M19 32h15" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></div>Messages</div>
+<div class="app"><div class="app-icon"><svg viewBox="0 0 60 60"><rect width="60" height="60" rx="17" fill="#fff"/><path d="M11 43V19a4 4 0 0 1 6.4-3.2L30 25l12.6-9.2A4 4 0 0 1 49 19v24h-7V24L30 33 18 24v19z" fill="#ea4335"/><path d="M11 19a4 4 0 0 1 6.4-3.2L18 16.5V43h-7z" fill="#4285f4"/><path d="M42 16.5l.6-.7A4 4 0 0 1 49 19v24h-7z" fill="#34a853"/><path d="M11 19a4 4 0 0 1 6.4-3.2L30 25l12.6-9.2A4 4 0 0 1 49 19v2L30 35 11 21z" fill="#ea4335"/></svg></div>Gmail</div>
+<div class="app"><div class="app-icon"><svg viewBox="0 0 60 60"><rect width="60" height="60" rx="17" fill="white"/><rect x="7" y="14" width="46" height="32" rx="10" fill="#ed1c24"/><path d="m25 21 15 9-15 9z" fill="white"/></svg></div>YouTube</div>
+<div class="app"><div class="app-icon"><svg viewBox="0 0 60 60"><rect width="60" height="60" rx="17" fill="#101010"/><circle cx="30" cy="30" r="18" fill="#1ed760"/><path d="M17 25q14-5 27 3M19 31q12-4 23 3M21 37q9-3 18 2" fill="none" stroke="#101010" stroke-width="3" stroke-linecap="round"/></svg></div>Spotify</div>
+</div>
+<div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+<div class="dock">
+<div class="app-icon"><svg viewBox="0 0 60 60"><rect width="60" height="60" rx="18" fill="#fff"/><path d="M18 11q-7 4-5 15 3 16 23 24 9 4 14-4l-9-9-8 5q-9-4-12-13l5-7z" fill="#4285f4"/></svg></div>
+<div class="app-icon"><svg viewBox="0 0 60 60"><rect width="60" height="60" rx="18" fill="#fff"/><circle cx="30" cy="30" r="22" fill="#fff"/><path d="M30 8a22 22 0 0 1 19.1 11H30a11 11 0 0 0-9.5 5.5L14 14.8A21.9 21.9 0 0 1 30 8z" fill="#ea4335"/><path d="M49.1 19A22 22 0 0 1 30 52l10.2-17.7A11 11 0 0 0 41 23H30z" fill="#fbbc05"/><path d="M30 52A22 22 0 0 1 10.9 19l10.2 17.7A11 11 0 0 0 30 41c4 0 7.5-2.1 9.5-5.5L49.1 19A22 22 0 0 1 30 52z" fill="#34a853"/><circle cx="30" cy="30" r="10.5" fill="#4285f4" stroke="#fff" stroke-width="2.5"/></svg></div>
+<div class="app-icon"><svg viewBox="0 0 60 60"><rect width="60" height="60" rx="18" fill="#fff"/><rect x="8" y="17" width="44" height="29" rx="7" fill="#333"/><circle cx="30" cy="31" r="10" fill="#9da5ad"/><circle cx="30" cy="31" r="6" fill="#303942"/></svg></div>
+<div class="app-icon"><svg viewBox="0 0 60 60"><rect width="60" height="60" rx="18" fill="#fff"/><path d="M26 9h8l2 6 5 2 6-3 5 7-4 5 1 6 5 4-3 8-7-1-5 4-1 6h-9l-2-6-6-2-6 3-5-7 4-5-1-6-5-4 3-8 7 1 5-4z" fill="#626b75"/><circle cx="30" cy="31" r="8" fill="#fff"/></svg></div>
+</div><div class="gesture"></div>
+</div></section>
+</main>
+<script>
+// Phones are laid out at 442x920 and scaled as a whole, so their contents never drift.
+function fit(){
+  const stacked=matchMedia('(max-width:760px)').matches;
+  const w=document.documentElement.clientWidth, h=window.innerHeight;
+  const s=stacked?(w-48)/442:Math.min((w-48-48)/(442*2),(h-48)/920);
+  document.documentElement.style.setProperty('--fit',Math.min(s,1));
+  const scene=document.querySelector('.scene');
+  scene.style.padding='24px';
+  if(!stacked)scene.style.gap='48px';else scene.style.gap='';
+}
+addEventListener('resize',fit);fit();
+
+// Inside the portfolio overlay: Esc, or a click outside the phones, closes it.
+if(window.parent!==window){
+  document.documentElement.classList.add('embed');
+  const close=()=>parent.postMessage('close-phone','*');
+  addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  addEventListener('click',e=>{if(!e.target.closest('.device'))close();});
+}
+</script>
+</body></html>

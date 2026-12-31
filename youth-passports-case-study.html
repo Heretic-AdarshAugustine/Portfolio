@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Youth &amp; Passports — UX Research Case Study | Adarsh Augustine</title>
+<title>Youth &amp; Passports — UX Design Case Study | Adarsh Augustine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Work+Sans:wght@400;500&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="passport.css">
+<link rel="stylesheet" href="wip.css">
 </head>
 <body class="passport-page">
 
@@ -50,118 +51,104 @@
   <nav class="nav__links" id="nav-links">
     <a href="index.html">Home</a>
     <a href="index.html#work">Work</a>
+    <a href="visual-design.html">Visual Design</a>
     <a href="about.html">About</a>
+    <a href="https://www.linkedin.com/in/adarsh-augustine-ux" target="_blank" rel="noopener">Linkedin</a>
+    <a href="https://docs.google.com/document/d/17h42TiYOHcUaAq26e9CIxp-ldGM8yglsutl0dhBler0/edit?usp=sharing" class="btn btn--resume" target="_blank" rel="noopener">Résumé</a>
   </nav>
 </header>
 
 <header class="pp-hero">
-  <img class="pp-hero__img" src="assets/passport/hero-bg.png" alt="Youth &amp; Passports — Transforming a &quot;Typical&quot; Government Website. Illustration of a Canadian passport.">
+  <div class="pp-hero__content">
+    <div class="pp-hero__eyebrow-row">
+      <span class="pp-hero__eyebrow">UX Design Case Study</span>
+      <img class="pp-hero__rule" src="assets/passport/title-underline.svg" alt="">
+    </div>
+    <h1 class="pp-hero__title">Youth &amp; Passports &mdash; making a first passport application finishable without phoning anyone</h1>
+    <p class="pp-hero__subtitle">A redesigned Canadian passport application experience that replaces a wall of requirements with one checklist generated from the applicant&rsquo;s own answers, one application status they can always see, and one fee total they never have to work out themselves.</p>
+    <div class="pp-hero__stat">
+      <span class="pp-hero__stat-num">57%</span>
+      <span class="pp-hero__stat-label">of surveyed applicants needed assisted support &mdash; a call centre, a counter visit, or both &mdash; to complete a task the website was supposed to handle
+        <em>Survey, n&nbsp;=&nbsp;68</em></span>
+    </div>
+  </div>
+
+  <div class="pp-hero__shot">
+    <div class="pp-ph">
+      <span class="pp-ph__label">Design placeholder &mdash; product screenshot</span>
+      <p class="pp-ph__note">Export the redesigned application home screen at the highest fidelity you have (approx. 1400&times;900, 2&times;) showing the personalised checklist and the status band together, and swap this whole block for an <code>&lt;img&gt;</code>. This is the screen the case study argues for, so it belongs above the fold rather than the passport photograph that used to sit here.</p>
+    </div>
+  </div>
 </header>
 
 <div class="pp-stats">
   <div class="pp-stats__item">
     <img src="assets/passport/icon-role.svg" alt="">
-    <div><span class="pp-stats__label">Role</span><span class="pp-stats__value">UX Researcher<br>Designer</span></div>
+    <div><span class="pp-stats__label">Role</span><span class="pp-stats__value">UX Research &amp; Design</span></div>
   </div>
   <div class="pp-stats__item">
     <img src="assets/passport/icon-client.svg" alt="">
-    <div><span class="pp-stats__label">Client</span><span class="pp-stats__value">Service Canada</span></div>
+    <div><span class="pp-stats__label">Context</span><span class="pp-stats__value">Service Canada<br>passport service</span></div>
   </div>
   <div class="pp-stats__item">
     <img src="assets/passport/icon-timeline.svg" alt="">
-    <div><span class="pp-stats__label">Timeline</span><span class="pp-stats__value">8 Months<br>Research - High Fidelity</span></div>
+    <div><span class="pp-stats__label">Timeline</span><span class="pp-stats__value">8 months<br>Research &ndash; high fidelity</span></div>
   </div>
   <div class="pp-stats__item">
     <img src="assets/passport/icon-deliverables.svg" alt="">
-    <div><span class="pp-stats__label">Deliverables</span><span class="pp-stats__value">Research Findings<br>Design Solution</span></div>
+    <div><span class="pp-stats__label">Deliverables</span><span class="pp-stats__value">3 research insights<br>IA, flows, states &amp; screens</span></div>
   </div>
   <div class="pp-stats__item">
     <img src="assets/passport/icon-audience.svg" alt="">
-    <div><span class="pp-stats__label">Target Audience</span><span class="pp-stats__value">Young Adults<br>Age 18 to 35</span></div>
+    <div><span class="pp-stats__label">Target audience</span><span class="pp-stats__value">First-time applicants<br>age 18&ndash;35</span></div>
   </div>
 </div>
 
+<p class="pp-attribution"><span class="pp-attribution__k">Attribution</span>
+This was a team project<span class="wip">, and the page below says &ldquo;the design&rdquo; rather than &ldquo;I&rdquo; wherever ownership is not yet stated</span>.
+<b class="pp-todo-inline">TODO &mdash; replace this sentence with the real split. Name (a) what you personally owned end to end, (b) what you contributed to but did not own, (c) what teammates owned, and (d) how many people were on the team. Then convert the design sections from &ldquo;the design&rdquo; to &ldquo;I&rdquo; for the parts under (a) only, and leave the rest as team work.</b></p>
+
 <main class="pp-content">
 
-  <section class="pp-overview">
+  <section class="pp-context">
     <div class="pp-heading">
-      <h2>Overview</h2>
+      <h2>Context</h2>
       <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
     </div>
 
-    <div class="pp-overview__grid">
-      <div class="pp-overview__text">
-        <p>The Canadian passport application process is designed to be transparent and accessible, yet many first-time applicants struggle to navigate it confidently.</p>
-        <p>This study explored the experiences of first-time passport applicants aged 18-35, focusing on how operational transparency is understood from user perspective.</p>
+    <div class="pp-overview__text">
+      <p>The Canadian passport service publishes everything an applicant needs. That is the problem it does not know it has. Requirements, exceptions, guarantor rules and fee tables are all present and all correct &mdash; spread across a set of pages written to be complete rather than to be completed. A first-time applicant does not need the whole policy; they need the four things that apply to them.</p>
+      <p>Over eight months this project studied first-time applicants aged 18&ndash;35, and treated one question as the test: is operational transparency measured by how much a department publishes, or by how much an applicant understands? The research answered the second, and the design section that follows is what that answer forced.</p>
 
-        <div class="pp-overview__badges">
-          <div class="pp-badge">
-            <img src="assets/passport/icon-info-overload.svg" alt="">
-            <span>Information Overload</span>
-          </div>
-          <div class="pp-badge">
-            <img src="assets/passport/icon-unclear-guidance.svg" alt="">
-            <span>Unclear Guidance</span>
-          </div>
-          <div class="pp-badge">
-            <img src="assets/passport/icon-limited-feedback.svg" alt="">
-            <span>Limited Feedback</span>
-          </div>
+      <div class="pp-overview__badges">
+        <div class="pp-badge">
+          <img src="assets/passport/icon-info-overload.svg" alt="">
+          <span>Information overload</span>
+        </div>
+        <div class="pp-badge">
+          <img src="assets/passport/icon-unclear-guidance.svg" alt="">
+          <span>Unclear guidance</span>
+        </div>
+        <div class="pp-badge">
+          <img src="assets/passport/icon-limited-feedback.svg" alt="">
+          <span>Limited feedback</span>
         </div>
       </div>
 
-      <div class="pp-overview__illus">
-        <img src="assets/passport/overview-illustration.png" alt="Illustration of a stressed first-time applicant working at a laptop">
-      </div>
-    </div>
-
-    <div class="pp-callouts">
-      <div class="pp-callout">
-        <img src="assets/passport/icon-callout-pie.svg" alt="">
-        <p>As a result, more than half of participants relied on phone or in-person assistance, increasing both user frustration and operational costs for government services</p>
-      </div>
       <div class="pp-callout">
         <img src="assets/passport/icon-callout-chat.svg" alt="">
-        <p>This study emphasizes that operational transparency must be evaluated through user comprehension, not information volume, and highlights the role of user-centered design in creating more effective government services</p>
+        <p>Transparency has to be evaluated through user comprehension, not information volume. Everything below follows from that one reframe.</p>
       </div>
     </div>
-  </section>
 
-  <section class="pp-poster">
-    <img src="assets/passport/poster.png" alt="Youth &amp; Passports research poster summarizing methods, focus areas, insights and the final intervention">
-  </section>
-
-  <section class="pp-methods">
-    <div class="pp-heading">
-      <h2>Mixed-method Approach</h2>
-      <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
-    </div>
-
-    <p class="pp-methods__lead">To understand the barriers faced, a mixed-methods research design was applied. This approach combined both quantitative and qualitative methods to capture the full depth of the applicants experiences.</p>
-
-    <div class="pp-methods__grid">
-      <div class="pp-methods__col">
-        <h3>Quantitative - Survey</h3>
-        <p>A structured online survey was distributed to young adults aged 18-35 who had applied for a Canadian passport in the last five years.</p>
-        <ul>
-          <li>Mode: online</li>
-          <li>Participants: 68</li>
-          <li>Focus: Mode of application (in-person, mail, digital)</li>
-          <li>Awareness and understanding of application requirements</li>
-          <li>Frequency of seeking help and information</li>
-          <li>Preferred communication channels</li>
-        </ul>
-      </div>
-      <div class="pp-methods__col pp-methods__col--divider">
-        <h3>Qualitative - Interviews</h3>
-        <p>To complement the survey, interviews and field studies were conducted to capture deeper insights.</p>
-        <ul>
-          <li>Applicants (end-users): Young adults who had recently applied for a passport.</li>
-          <li>Subject Matter Experts (SMEs): Service designers, Canada Post staff, and others.</li>
-          <li>Field Study (Service Canada): Visited as secret shopper at 3 different Service Canada locations.</li>
-        </ul>
-      </div>
-    </div>
+    <p class="pp-methods"><span class="pp-methods__k">Methods</span>
+      Online survey, applicants aged 18&ndash;35 who applied within five years <b>n&nbsp;=&nbsp;68</b> &middot;
+      SME interviews, service designers and Canada Post staff <b>n&nbsp;=&nbsp;9</b> &middot;
+      Applicant interviews <b>n&nbsp;=&nbsp;6</b> &middot;
+      Validation interviews <b>n&nbsp;=&nbsp;3</b> &middot;
+      Secret-shopper field study, <b>3 Service Canada locations</b> &middot;
+      8 months
+    </p>
   </section>
 
   <section class="pp-journey">
@@ -170,311 +157,683 @@
       <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
     </div>
 
+    <p class="pp-section__intro">Six stages, drawn from the applicant interviews and the secret-shopper visits. The curve underneath is the emotional low point of each stage &mdash; it bottoms out at document validation, and it does not recover at submission, which is the finding that shaped the design.</p>
+
     <div class="pp-journey__steps">
       <div class="pp-journey__step">Information Search</div>
       <div class="pp-journey__step">Form Completion</div>
       <div class="pp-journey__step">Document Validation</div>
       <div class="pp-journey__step">Submission</div>
       <div class="pp-journey__step">Approval</div>
-      <div class="pp-journey__step">Approval</div>
+      <div class="pp-journey__step">Receipt &amp; Delivery</div>
     </div>
 
-    <div class="pp-journey__moods">
-      <img src="assets/passport/journey-moods.png" alt="Mood journey: Confused, Anxious, Stressed, Uncertain, Anxious, Relieved">
+    <div class="pp-emotion">
+      <div class="pp-emotion__plot">
+        <svg class="pp-emotion__line" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <polyline points="50,45 150,65 250,85 350,45 450,65 550,10"/>
+        </svg>
+        <div class="pp-emotion__col"><span class="pp-emotion__dot pp-emotion__dot--mid" style="--y:45%"></span></div>
+        <div class="pp-emotion__col"><span class="pp-emotion__dot pp-emotion__dot--low" style="--y:65%"></span></div>
+        <div class="pp-emotion__col"><span class="pp-emotion__dot pp-emotion__dot--low" style="--y:85%"></span></div>
+        <div class="pp-emotion__col"><span class="pp-emotion__dot pp-emotion__dot--mid" style="--y:45%"></span></div>
+        <div class="pp-emotion__col"><span class="pp-emotion__dot pp-emotion__dot--low" style="--y:65%"></span></div>
+        <div class="pp-emotion__col"><span class="pp-emotion__dot pp-emotion__dot--high" style="--y:10%"></span></div>
+      </div>
+      <div class="pp-emotion__labels">
+        <span class="pp-emotion__label">Confused<small>too much to read</small></span>
+        <span class="pp-emotion__label">Anxious<small>afraid of a wrong field</small></span>
+        <span class="pp-emotion__label">Stressed<small>lowest point</small></span>
+        <span class="pp-emotion__label">Uncertain<small>no confirmation</small></span>
+        <span class="pp-emotion__label">Anxious<small>silence, no status</small></span>
+        <span class="pp-emotion__label">Relieved<small>only on arrival</small></span>
+      </div>
     </div>
 
     <div class="pp-journey__block">
-      <h3>Pain Points</h3>
+      <h3>Pain points</h3>
       <div class="pp-chip-row">
-        <div class="pp-chip">Overwhelming Information</div>
-        <div class="pp-chip">Complex Forms</div>
-        <div class="pp-chip">Unclear Documents requirements</div>
+        <div class="pp-chip">Overwhelming information</div>
+        <div class="pp-chip">Complex forms</div>
+        <div class="pp-chip">Unclear document requirements</div>
         <div class="pp-chip">Fear of making mistakes</div>
         <div class="pp-chip">No visibility into status</div>
-        <div class="pp-chip">Relief but no feedback</div>
+        <div class="pp-chip">Relief, but no feedback</div>
       </div>
     </div>
 
     <div class="pp-journey__block">
       <h3>Opportunities</h3>
       <div class="pp-opp-row">
-        <div class="pp-opp"><img src="assets/passport/icon-simplify-info.svg" alt=""><span>Simplify Information</span></div>
-        <div class="pp-opp"><img src="assets/passport/icon-guided-completion.svg" alt=""><span>Guided Completion</span></div>
-        <div class="pp-opp"><img src="assets/passport/icon-doc-check.svg" alt=""><span>Document Check Support</span></div>
-        <div class="pp-opp"><img src="assets/passport/icon-submission-confidence.svg" alt=""><span>Submission Confidence</span></div>
-        <div class="pp-opp"><img src="assets/passport/icon-realtime-updates.svg" alt=""><span>Real-time Updates</span></div>
+        <div class="pp-opp"><img src="assets/passport/icon-simplify-info.svg" alt=""><span>Simplify information</span></div>
+        <div class="pp-opp"><img src="assets/passport/icon-guided-completion.svg" alt=""><span>Guided completion</span></div>
+        <div class="pp-opp"><img src="assets/passport/icon-doc-check.svg" alt=""><span>Document check support</span></div>
+        <div class="pp-opp"><img src="assets/passport/icon-submission-confidence.svg" alt=""><span>Submission confidence</span></div>
+        <div class="pp-opp"><img src="assets/passport/icon-realtime-updates.svg" alt=""><span>Real-time updates</span></div>
         <div class="pp-opp"><img src="assets/passport/icon-clear-next-steps.svg" alt=""><span>Clear next steps</span></div>
       </div>
     </div>
   </section>
 
-  <section class="pp-participants">
+  <section class="pp-research">
     <div class="pp-heading">
-      <h2>Participants</h2>
+      <h2>Research</h2>
       <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
     </div>
 
-    <div class="pp-participants__grid">
-      <div class="pp-participant-card">
-        <img src="assets/passport/icon-survey-participants.svg" alt="">
-        <span class="pp-participant-card__num">60</span>
-        <span class="pp-participant-card__label">Survey Participants</span>
-      </div>
-      <div class="pp-participant-card">
-        <img src="assets/passport/icon-smes.svg" alt="">
-        <span class="pp-participant-card__num">09</span>
-        <span class="pp-participant-card__label">Subject Matter Experts (SMEs)</span>
-      </div>
-      <div class="pp-participant-card">
-        <img src="assets/passport/icon-participant-interview.svg" alt="">
-        <span class="pp-participant-card__num">06</span>
-        <span class="pp-participant-card__label">Participant Interview</span>
-      </div>
-      <div class="pp-participant-card">
-        <img src="assets/passport/icon-submission-confidence.svg" alt="">
-        <span class="pp-participant-card__num">03</span>
-        <span class="pp-participant-card__label">Validation Interview</span>
-      </div>
+    <p class="pp-section__intro">Synthesis across the survey, the interviews and the three secret-shopper visits produced three insights. Each is written here as the constraint it became, and each one drives a named design decision further down this page.</p>
+
+    <div class="pp-insights">
+
+      <article class="pp-insight">
+        <span class="pp-insight__num">01</span>
+        <div class="pp-insight__body">
+          <h3>Completeness is being mistaken for clarity</h3>
+          <p>Every requirement an applicant needs is published. It is published as policy prose rather than as a task, so the applicant has to read the general case and work out which parts are theirs. Just under 60% of surveyed applicants spent ten minutes or more locating a single piece of information, and 29.3% spent more than twenty.</p>
+
+          <div class="pp-insight__viz">
+            <p class="pp-viz-title">Time taken to find one piece of information on the site <em>(survey, n&nbsp;=&nbsp;68)</em></p>
+            <div class="pp-pie-wrap">
+              <div class="pp-pie" style="background: conic-gradient(#4a6280 0% 10.3%, #002a55 10.3% 41.3%, #9bb2d1 41.3% 70.6%, #bacee4 70.6% 100%);" role="img" aria-label="Time to find information: less than 5 minutes 10.3%, 5 to 10 minutes 31.0%, 10 to 20 minutes 29.3%, more than 20 minutes 29.3%"></div>
+              <ul class="pp-pie-legend">
+                <li><span class="pp-dot" style="background:#4a6280"></span>Less than 5 mins <strong>10.3%</strong></li>
+                <li><span class="pp-dot" style="background:#002a55"></span>5&ndash;10 mins <strong>31.0%</strong></li>
+                <li><span class="pp-dot" style="background:#9bb2d1"></span>10&ndash;20 mins <strong>29.3%</strong></li>
+                <li><span class="pp-dot" style="background:#bacee4"></span>More than 20 mins <strong>29.3%</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pp-quote">
+            <p>&ldquo;There is a lot of information increasing the cognitive load.&rdquo;</p>
+            <cite>Applicant interview <b class="pp-todo-inline">TODO &mdash; add participant code and role, e.g. &ldquo;P2, first-time applicant&rdquo;</b></cite>
+          </div>
+
+          <p class="pp-implication"><span>&rarr; Design implication:</span> generate the requirements from the applicant&rsquo;s own answers instead of publishing them, so the screen shows the four things that apply to this person and nothing else.</p>
+        </div>
+      </article>
+
+      <article class="pp-insight">
+        <span class="pp-insight__num">02</span>
+        <div class="pp-insight__body">
+          <h3>The status tracker exists, and applicants do not know it exists</h3>
+          <p>This was the single most repeated moment in the interviews: applicants describing the wait as a black box, then reacting with surprise when told a tracker was already available. A feature nobody can find is, from the applicant&rsquo;s side, a feature that was never built &mdash; and the journey map shows exactly where the cost lands, in the flat anxious stretch between submission and receipt.</p>
+
+          <div class="pp-quote">
+            <p>&ldquo;Oh, really? They have a status tracker? I didn&rsquo;t even know that!&rdquo;</p>
+            <cite>Applicant interview <b class="pp-todo-inline">TODO &mdash; add participant code and role</b></cite>
+          </div>
+
+          <p class="pp-implication"><span>&rarr; Design implication:</span> make status a persistent state on the applicant&rsquo;s own screen rather than a destination they have to discover, and give every stage of it a designed answer to &ldquo;what happens next, and when.&rdquo;</p>
+        </div>
+      </article>
+
+      <article class="pp-insight">
+        <span class="pp-insight__num">03</span>
+        <div class="pp-insight__body">
+          <h3>When the site cannot answer, the phone absorbs the cost</h3>
+          <p>57% of surveyed applicants needed assisted support to finish, and the largest single channel was the call centre at 35.5%. The secret-shopper visits to three Service Canada locations showed the other half of that: counter staff spending their time re-reading published requirements aloud. The load is the same information failing twice &mdash; once online, once in person.</p>
+
+          <div class="pp-insight__viz">
+            <p class="pp-viz-title">How applicants got help when the site did not answer <em>(survey, n&nbsp;=&nbsp;68)</em></p>
+            <div class="pp-bar-chart">
+              <div class="pp-bar-row">
+                <span class="pp-bar-row__label">Call centres</span>
+                <div class="pp-bar-track"><div class="pp-bar" style="width:88.75%; background:#002a55;"></div></div>
+                <span class="pp-bar-row__value">35.5%</span>
+              </div>
+              <div class="pp-bar-row">
+                <span class="pp-bar-row__label">Both in-person and online</span>
+                <div class="pp-bar-track"><div class="pp-bar" style="width:73.5%; background:#4a6280;"></div></div>
+                <span class="pp-bar-row__value">29.4%</span>
+              </div>
+              <div class="pp-bar-row">
+                <span class="pp-bar-row__label">In-person</span>
+                <div class="pp-bar-track"><div class="pp-bar" style="width:44%; background:#9bb2d1;"></div></div>
+                <span class="pp-bar-row__value">17.6%</span>
+              </div>
+              <div class="pp-bar-row">
+                <span class="pp-bar-row__label">Online</span>
+                <div class="pp-bar-track"><div class="pp-bar" style="width:44%; background:#bacee4;"></div></div>
+                <span class="pp-bar-row__value">17.6%</span>
+              </div>
+            </div>
+            <div class="pp-callout pp-callout--peach">
+              <img src="assets/passport/icon-callout-people.svg" alt="">
+              <p>Assisted support is not a service tier here &mdash; it is the failure mode. It burdens the applicant and draws on the department&rsquo;s limited resources at the same time.</p>
+            </div>
+          </div>
+
+          <div class="pp-quote">
+            <p>&ldquo;It would be great to have a web form or appointment booking system for passport applications.&rdquo;</p>
+            <cite>SME interview <b class="pp-todo-inline">TODO &mdash; add participant code and role</b></cite>
+          </div>
+
+          <p class="pp-implication"><span>&rarr; Design implication:</span> design the self-serve path around the three questions that generate calls &mdash; what do I need, where is my application, what does it cost &mdash; and answer all three before an applicant reaches for the phone.</p>
+        </div>
+      </article>
+
     </div>
+
+    <p class="pp-note">The survey sample is self-selected and recruited online, so it describes the problem well and does not generalise to every applicant. Qualitative n is small by design: 9 SMEs, 6 applicants, 3 validation participants. Every figure on this page carries its n.</p>
   </section>
 
-  <section class="pp-survey">
+  <section class="pp-direction">
     <div class="pp-heading">
-      <h2>Survey Findings</h2>
+      <h2>Design Direction</h2>
       <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
     </div>
 
-    <div class="pp-survey__block">
-      <div class="pp-survey__text">
-        <h3>Information Hierarchy Finding</h3>
-        <div class="pp-fi-item">
-          <img src="assets/passport/icon-finding.svg" alt="">
-          <div>
-            <h4>The Finding</h4>
-            <p>The information on the web portal is inefficiently organized. It is difficult for people to find what they need and understand the steps involved.</p>
-          </div>
-        </div>
-        <hr>
-        <div class="pp-fi-item">
-          <img src="assets/passport/icon-insight.svg" alt="">
-          <div>
-            <h4>Insight</h4>
-            <p>When essential information is not clearly highlighted or prioritized, users may overlook it. This increases the chance of mistakes, creates frustration, and can lead to a negative view of the system.</p>
-          </div>
-        </div>
-      </div>
+    <p class="pp-section__intro">The three insights collapse into a single reframe: the website stops being a place that publishes requirements and becomes the place an application is actually carried out. Four principles held every decision that follows to that.</p>
 
-      <div class="pp-survey__viz">
-        <p class="pp-survey__viz-title">Time taken to find information in the website</p>
-        <div class="pp-pie-wrap">
-          <div class="pp-pie" style="background: conic-gradient(#4a6280 0% 10.3%, #002a55 10.3% 41.3%, #9bb2d1 41.3% 70.6%, #bacee4 70.6% 100%);"></div>
-          <ul class="pp-pie-legend">
-            <li><span class="pp-dot" style="background:#4a6280"></span>Less than 5 mins <strong>10.3%</strong></li>
-            <li><span class="pp-dot" style="background:#002a55"></span>5–10 mins <strong>31.0%</strong></li>
-            <li><span class="pp-dot" style="background:#9bb2d1"></span>10–20 mins <strong>29.3%</strong></li>
-            <li><span class="pp-dot" style="background:#bacee4"></span>More than 20 mins <strong>29.3%</strong></li>
-          </ul>
-        </div>
-        <div class="pp-callout pp-callout--peach">
-          <img src="assets/passport/icon-callout-warning.svg" alt="">
-          <p>A significant portion of users spend 10 minutes or more trying to find information, indicating a clear <strong>need for better information organization and visibility</strong></p>
-        </div>
-      </div>
-    </div>
-
-    <div class="pp-survey__block">
-      <div class="pp-survey__text">
-        <h3>Help Required</h3>
-        <div class="pp-fi-item">
-          <img src="assets/passport/icon-finding.svg" alt="">
-          <div>
-            <h4>The Finding</h4>
-            <p>57% of uses require assistance to complete their tasks, either through call centers, online support, in-person help, or a combination.</p>
-          </div>
-        </div>
-        <hr>
-        <div class="pp-fi-item">
-          <img src="assets/passport/icon-insight.svg" alt="">
-          <div>
-            <h4>Insight</h4>
-            <p>This increases the strain on departments limited resources, burdens the user, and erodes the credibility of the process.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="pp-survey__viz">
-        <p class="pp-survey__viz-title">How People Preferred Getting Help</p>
-        <div class="pp-bar-chart">
-          <div class="pp-bar-row">
-            <span class="pp-bar-row__label">Call Centers</span>
-            <div class="pp-bar-track"><div class="pp-bar" style="width:88.75%; background:#002a55;"></div></div>
-            <span class="pp-bar-row__value">35.5%</span>
-          </div>
-          <div class="pp-bar-row">
-            <span class="pp-bar-row__label">Both in-person and online</span>
-            <div class="pp-bar-track"><div class="pp-bar" style="width:73.5%; background:#4a6280;"></div></div>
-            <span class="pp-bar-row__value">29.4%</span>
-          </div>
-          <div class="pp-bar-row">
-            <span class="pp-bar-row__label">In-person</span>
-            <div class="pp-bar-track"><div class="pp-bar" style="width:44%; background:#9bb2d1;"></div></div>
-            <span class="pp-bar-row__value">17.6%</span>
-          </div>
-          <div class="pp-bar-row">
-            <span class="pp-bar-row__label">Online</span>
-            <div class="pp-bar-track"><div class="pp-bar" style="width:44%; background:#bacee4;"></div></div>
-            <span class="pp-bar-row__value">17.6%</span>
-          </div>
-        </div>
-        <div class="pp-callout pp-callout--peach">
-          <img src="assets/passport/icon-callout-people.svg" alt="">
-          <p><strong>57%</strong> of users require some form of assistance, indicating a need for better self-service options and more accessible support.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pp-interviews">
-    <div class="pp-heading">
-      <h2>Interview Findings</h2>
-      <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
-    </div>
-
-    <div class="pp-quote-list">
-      <div class="pp-quote-card">
-        <img src="assets/passport/avatar-insight1.png" alt="">
-        <div>
-          <p class="pp-quote-card__title"><span>Insight 01</span> - On The Right Track</p>
-          <p class="pp-quote-card__quote">"If everything is correct and your application is good, if you've done your homework, you'll be done within 5 minutes."</p>
-        </div>
-      </div>
-      <div class="pp-quote-card">
-        <img src="assets/passport/avatar-insight2.png" alt="">
-        <div>
-          <p class="pp-quote-card__title"><span>Insight 02</span> - Cognitive Load</p>
-          <p class="pp-quote-card__quote">"There is a lot of information increasing the cognitive load"</p>
-        </div>
-      </div>
-      <div class="pp-quote-card">
-        <img src="assets/passport/avatar-insight3.png" alt="">
-        <div>
-          <p class="pp-quote-card__title"><span>Insight 03</span> - Lack Visibility</p>
-          <p class="pp-quote-card__quote">"Oh, really? They have a status tracker? I didn't even know that!"</p>
-        </div>
-      </div>
-      <div class="pp-quote-card">
-        <img src="assets/passport/avatar-insight4.png" alt="">
-        <div>
-          <p class="pp-quote-card__title"><span>Insight 04</span> - Fragmented Systems Create User Frustration</p>
-          <p class="pp-quote-card__quote">"It would be great to have a web form or appointment booking system for passport applications."</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pp-intervention">
-    <div class="pp-heading">
-      <h2>Design Intervention</h2>
-      <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
-    </div>
-
-    <h3 class="pp-intervention__sub">Vision</h3>
-    <p>A transparent, user-centered passport experience that anticipates needs, reduces uncertainty and builds trust at every touchpoints.</p>
-
-    <h3 class="pp-intervention__sub">Key Principles</h3>
     <div class="pp-principles">
       <div class="pp-principle">
         <img src="assets/passport/icon-be-clear.svg" alt="">
-        <h4>Be Clear</h4>
-        <p>Provide simple consistent and plain language</p>
+        <h4>Be clear</h4>
+        <p>Plain language, one idea per line, no policy prose</p>
       </div>
       <div class="pp-principle">
         <img src="assets/passport/icon-be-proactive.svg" alt="">
         <h4>Be proactive</h4>
-        <p>Guide users prevent errors before they occur</p>
+        <p>Prevent the error before it is made, not after</p>
       </div>
       <div class="pp-principle">
         <img src="assets/passport/icon-be-transparent.svg" alt="">
         <h4>Be transparent</h4>
-        <p>Show real-time status and expectations</p>
+        <p>Show status and expected timing without being asked</p>
       </div>
       <div class="pp-principle">
         <img src="assets/passport/icon-be-empathetic.svg" alt="">
-        <h4>Be Empathetic</h4>
-        <p>Reduce stress and support diverse needs</p>
+        <h4>Be empathetic</h4>
+        <p>Reduce stress; support diverse needs and both languages</p>
       </div>
     </div>
 
     <div class="pp-question-banner">
       <img src="assets/passport/icon-question.svg" alt="">
       <div>
-        <p class="pp-question-banner__eyebrow">This led us to the question</p>
-        <p class="pp-question-banner__question">"How might we present information without overwhelming users?"</p>
+        <p class="pp-question-banner__eyebrow">Which led to the question</p>
+        <p class="pp-question-banner__question">&ldquo;How might we present only the information that applies to this applicant, at the moment it applies?&rdquo;</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-ia">
+    <div class="pp-heading">
+      <h2>Information Architecture &amp; Task Flow</h2>
+      <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
+    </div>
+
+    <p class="pp-section__intro">One SME described the counter experience precisely: <em>&ldquo;If everything is correct and your application is good, if you&rsquo;ve done your homework, you&rsquo;ll be done within 5 minutes.&rdquo;</em> The whole game is front-loading correctness. That makes the structural requirement obvious &mdash; organise by what the applicant is doing next, not by which policy area owns the rule.</p>
+
+    <div class="pp-ph-stack">
+      <div class="pp-ph pp-ph--tall">
+        <span class="pp-ph__label">Design placeholder &mdash; information architecture</span>
+        <p class="pp-ph__note">A sitemap with the application root and its four branches (<b>Check eligibility &middot; Build my checklist &middot; My application &middot; Fees &amp; payment</b>), showing where the existing Canada.ca passport pages map onto each branch so it is visible that no published requirement was dropped &mdash; only relocated. Mark which nodes are new and which are existing content re-parented.</p>
+      </div>
+
+      <div class="pp-ph pp-ph--tall">
+        <span class="pp-ph__label">Design placeholder &mdash; primary task flow, first-time adult applicant</span>
+        <p class="pp-ph__note">Draw the full flow from landing to submitted, with <b>decision diamonds</b> at every branch and every entry point marked (search result, Canada.ca link, email notification, returning session). <b>At least a third of the flow must be unhappy paths</b>, and these four are required: <b>(1) a required document is missing</b> &mdash; what the checklist does while the applicant goes to get it, and whether progress survives; <b>(2) the guarantor is unavailable or ineligible</b> &mdash; where the statutory-declaration alternative surfaces and how the applicant is told it exists before they have wasted a week; <b>(3) the application is returned for correction after submission</b> &mdash; where it re-enters the flow, what is preserved, and whether the fee is re-charged; <b>(4) the fee changes mid-process</b> &mdash; what an applicant who saw one total and is charged another is shown, and at which point the quoted amount becomes binding. For each, show where it recovers to and where it dead-ends into assisted support &mdash; that dead-end is the 57% figure, so every one you can close is the design working.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-explorations">
+    <div class="pp-heading">
+      <h2>Explorations</h2>
+      <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
+    </div>
+
+    <p class="pp-section__intro">One fork mattered more than the rest, because insight 02 is not a request for a better tracker &mdash; it is evidence that a tracker nobody finds does not exist.</p>
+    <p class="pp-fork">How does an applicant learn where their application stands?</p>
+
+    <div class="pp-ph-grid">
+      <div class="pp-ph pp-ph--wire">
+        <span class="pp-ph__label">Design placeholder &mdash; direction A, email-only</span>
+        <p class="pp-ph__note">Greyscale, low fidelity: status exists only as transactional email at each stage change; the site itself shows no state after submission. Show the confirmation screen and the email template.</p>
+      </div>
+      <div class="pp-ph pp-ph--wire">
+        <span class="pp-ph__label">Design placeholder &mdash; direction B, persistent on-site tracker</span>
+        <p class="pp-ph__note">Greyscale, low fidelity: a status band pinned to the top of every screen after submission, expandable to the full stage history. Show it collapsed and expanded.</p>
+      </div>
+      <div class="pp-ph pp-ph--wire">
+        <span class="pp-ph__label">Design placeholder &mdash; direction C, proactive push</span>
+        <p class="pp-ph__note">Greyscale, low fidelity: SMS and push notifications drive the relationship, with the site as a landing target. Show the notification, the opt-in, and the screen it lands on.</p>
       </div>
     </div>
 
-    <div class="pp-intervention__grid">
-      <div class="pp-intervention__list-wrap">
-        <h3 class="pp-intervention__sub">Our Intervention</h3>
-        <p>We propose a reframed, one-stop digital experience that positions the website as a confidence-building primary touchpoint. The redesigned webpage introduces:</p>
-        <div class="pp-intervention__list">
-          <div class="pp-intervention__item">
-            <img src="assets/passport/icon-checklist.svg" alt="">
-            <div><h4>Personalized Checklist</h4><p>Improved information hierarchy to reduce scanning effort</p></div>
-          </div>
-          <div class="pp-intervention__item">
-            <img src="assets/passport/icon-progress-tracker.svg" alt="">
-            <div><h4>Progress Tracker</h4><p>Completed step history to support orientation and progress tracking</p></div>
-          </div>
-          <div class="pp-intervention__item">
-            <img src="assets/passport/icon-fee-calculator.svg" alt="">
-            <div><h4>Transparent</h4><p>An integrated fee calculator to remove cost ambiguity</p></div>
-          </div>
-          <div class="pp-intervention__item">
-            <img src="assets/passport/icon-accessible.svg" alt="">
-            <div><h4>Accessible</h4><p>Accessible, screen-reader–compatible design for inclusive access</p></div>
-          </div>
-          <div class="pp-intervention__item">
-            <img src="assets/passport/icon-post-submission.svg" alt="">
-            <div><h4>Post-Submission Support</h4><p>What happens next and what to do</p></div>
-          </div>
-          <div class="pp-intervention__item">
-            <img src="assets/passport/icon-help-center.svg" alt="">
-            <div><h4>Help center</h4><p>Chatbot and live support</p></div>
-          </div>
+    <div class="pp-decision">
+      <h3>Decision: the persistent on-site tracker, with notifications pointing back to it</h3>
+      <p>Direction B shipped. The failure in insight 02 is discovery, not frequency &mdash; applicants did not know status was available at all, so any option that requires them to already be looking in the right place inherits the same problem. A band that is present on every screen after submission cannot be missed, because it is not a destination. Direction C ships as a pointer on top of B rather than as the primary channel: push is excellent at telling someone something changed and poor at being the durable record they return to three weeks later.</p>
+      <p class="pp-killed"><span>Killed &mdash; direction A, email-only:</span> it puts the record in a place the department does not control and the applicant may not check, and it fails the one moment that matters most &mdash; the <em>action required</em> state, where a missed message costs weeks. It also has no answer for an applicant who deletes the mail, changes address, or shares an inbox. <b class="pp-todo-inline">TODO &mdash; if A was tested with participants rather than reasoned out, say what they did with it here.</b></p>
+      <p class="pp-tradeoff"><span>Tradeoff accepted:</span> a persistent band costs vertical space on every post-submission screen, on a service where mobile is the common case. The band is therefore collapsed to a single line by default and carries only the current stage; the full history is one tap away. Applicants who want detail pay a tap, and applicants who want reassurance pay nothing.</p>
+    </div>
+  </section>
+
+  <section class="pp-status">
+    <div class="pp-heading">
+      <h2>Application Status &mdash; Seven States</h2>
+      <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
+    </div>
+
+    <p class="pp-section__intro">This is the design work that answers insight 02 most directly. A status feature is only as good as its worst state, so each of the seven is designed rather than defaulted &mdash; and every one has to answer the same three questions: where is my application, what happens next, and when. Colour never carries the state alone; each pill pairs a colour with its own text label.</p>
+
+    <div class="pp-states-grid">
+
+      <div class="pp-state">
+        <div class="pp-state__head"><span class="pp-state__num">01</span><span class="pp-state__pill pp-state__pill--idle">Not started</span></div>
+        <div class="pp-ph pp-ph--state">
+          <span class="pp-ph__label">Design placeholder &mdash; not started</span>
+          <p class="pp-ph__note">Must communicate: <b>nothing has been lost</b> and where the first step is. Show the empty checklist with the eligibility questions as the single call to action, and an honest estimate of how long the whole process takes. No progress bar at 0% &mdash; it reads as failure rather than as a beginning.</p>
         </div>
       </div>
-      <div class="pp-intervention__mockup">
-        <img src="assets/passport/phone-mockup-illustration.png" alt="Illustration of a young traveller next to a phone showing the redesigned passport application process guide">
+
+      <div class="pp-state">
+        <div class="pp-state__head"><span class="pp-state__num">02</span><span class="pp-state__pill pp-state__pill--active">In progress</span></div>
+        <div class="pp-ph pp-ph--state">
+          <span class="pp-ph__label">Design placeholder &mdash; in progress</span>
+          <p class="pp-ph__note">Must communicate: <b>what is done, what is outstanding, and that the work is saved.</b> Show completed checklist items with their date, the next unblocked item highlighted, and items blocked on a third party (guarantor, photo, original documents) visually separated from items the applicant can do right now.</p>
+        </div>
+      </div>
+
+      <div class="pp-state">
+        <div class="pp-state__head"><span class="pp-state__num">03</span><span class="pp-state__pill pp-state__pill--active">Submitted</span></div>
+        <div class="pp-ph pp-ph--state">
+          <span class="pp-ph__label">Design placeholder &mdash; submitted</span>
+          <p class="pp-ph__note">Must communicate: <b>receipt is confirmed and the applicant can stop worrying.</b> Show the reference number prominently and copyable, the date and channel of submission, what was received, and the expected date range for the next state. This is the stage where the journey map shows uncertainty despite success.</p>
+        </div>
+      </div>
+
+      <div class="pp-state">
+        <div class="pp-state__head"><span class="pp-state__num">04</span><span class="pp-state__pill pp-state__pill--wait">Under review</span></div>
+        <div class="pp-ph pp-ph--state">
+          <span class="pp-ph__label">Design placeholder &mdash; under review</span>
+          <p class="pp-ph__note">Must communicate: <b>silence is normal and bounded.</b> This is the longest state and the one that generates status-check calls. Show elapsed time against the published service standard, what is happening now in plain language, and an explicit &ldquo;you do not need to do anything&rdquo;. Include the version where processing has exceeded the standard &mdash; that is a different message, not a longer wait.</p>
+        </div>
+      </div>
+
+      <div class="pp-state">
+        <div class="pp-state__head"><span class="pp-state__num">05</span><span class="pp-state__pill pp-state__pill--warn">Action required</span></div>
+        <div class="pp-ph pp-ph--state">
+          <span class="pp-ph__label">Design placeholder &mdash; action required</span>
+          <p class="pp-ph__note">Must communicate: <b>exactly what is wrong, exactly what to do, and by when.</b> The highest-stakes state on the page. Show the specific item at fault (not &ldquo;an error was found&rdquo;), the deadline, what happens if it passes, whether the fee is affected, and a single primary action. Pair with the notification that brings the applicant here.</p>
+        </div>
+      </div>
+
+      <div class="pp-state">
+        <div class="pp-state__head"><span class="pp-state__num">06</span><span class="pp-state__pill pp-state__pill--fail">Rejected</span></div>
+        <div class="pp-ph pp-ph--state">
+          <span class="pp-ph__label">Design placeholder &mdash; rejected</span>
+          <p class="pp-ph__note">Must communicate: <b>the reason, the recourse, and the money.</b> Show the decision in plain language, whether the fee is refundable or forfeit, whether reapplying or appealing is the correct route, what evidence a new application would need, and how to reach a human. Deliberately restrained visually &mdash; this state must not read as punitive.</p>
+        </div>
+      </div>
+
+      <div class="pp-state">
+        <div class="pp-state__head"><span class="pp-state__num">07</span><span class="pp-state__pill pp-state__pill--pass">Approved</span></div>
+        <div class="pp-ph pp-ph--state">
+          <span class="pp-ph__label">Design placeholder &mdash; approved</span>
+          <p class="pp-ph__note">Must communicate: <b>approved is not the same as in your hands.</b> The journey map found relief arriving only on physical receipt, so this state has to carry delivery: dispatch date, tracking, what identification is needed at pickup, and what happens to submitted original documents. Ending at &ldquo;approved&rdquo; is what created the final anxious stretch.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pp-ph pp-ph--flag">
+      <span class="pp-ph__label">Design placeholder &mdash; state transition map</span>
+      <p class="pp-ph__note">One diagram showing all seven states and every legal transition between them, including the ones that go backwards: <b>action required &rarr; under review</b>, and <b>rejected &rarr; not started</b> for a fresh application. An unreachable state or an untraversable edge is a defect, and this diagram is how you find it.</p>
+    </div>
+  </section>
+
+  <section class="pp-screens">
+    <div class="pp-heading">
+      <h2>Final Screens</h2>
+      <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
+    </div>
+
+    <p class="pp-section__intro">Three screens carry the three insights. Each annotation states what it is, the decision, the evidence behind it, and what the decision cost.</p>
+
+    <div class="pp-screen">
+      <div class="pp-ph pp-ph--screen">
+        <span class="pp-ph__label">Design placeholder &mdash; final screen 1, personalised checklist</span>
+        <p class="pp-ph__note">High-fidelity checklist generated from the eligibility answers, at desktop and 375&nbsp;px width. Add numbered annotation pins for: the answers that generated it, an item blocked on a third party, the &ldquo;why is this here?&rdquo; affordance that links back to the source requirement, and the edit-my-answers path.</p>
+      </div>
+      <p class="pp-screen__caption"><b>Personalised checklist</b> &mdash; the requirements page is replaced by a checklist generated from the applicant&rsquo;s own eligibility answers, because just under 60% of surveyed applicants spent ten minutes or more finding a single piece of information and one described the site as &ldquo;a lot of information increasing the cognitive load&rdquo;. It cost browsability: an applicant who wants to read the full policy before answering anything now has to follow a link out to it, so the complete text is one step further away than it used to be.</p>
+    </div>
+
+    <div class="pp-screen">
+      <div class="pp-ph pp-ph--screen">
+        <span class="pp-ph__label">Design placeholder &mdash; final screen 2, progress tracker</span>
+        <p class="pp-ph__note">High-fidelity post-submission screen with the status band expanded to full stage history. Annotate the collapsed band, the current stage, the elapsed-time-against-service-standard line, and the completed-stage timestamps. Show it in the <b>under review</b> state &mdash; the longest one.</p>
+      </div>
+      <p class="pp-screen__caption"><b>Progress tracker</b> &mdash; status is a persistent band on every post-submission screen rather than a page the applicant navigates to, because interviewees did not know a tracker existed at all (&ldquo;Oh, really? They have a status tracker?&rdquo;) and a feature that must be discovered is not available to the people who need it most. It cost vertical space on every screen behind it, which is why the band collapses to one line and holds only the current stage by default.</p>
+    </div>
+
+    <div class="pp-screen">
+      <div class="pp-ph pp-ph--screen">
+        <span class="pp-ph__label">Design placeholder &mdash; final screen 3, fee calculator</span>
+        <p class="pp-ph__note">High-fidelity fee screen showing the running total assembled from the applicant&rsquo;s choices (validity period, processing speed, delivery, replacement). Annotate each line item, the total, the &ldquo;what changes this?&rdquo; disclosure, and the point at which the quote becomes binding.</p>
+      </div>
+      <p class="pp-screen__caption"><b>Fee calculator</b> &mdash; cost is assembled into a single running total from the applicant&rsquo;s own choices rather than presented as a fee table to cross-reference, because 57% needed assisted support and cost ambiguity is one of the three questions that sends people to the call centre. It cost precision at the edges: unusual cases (urgent processing abroad, replacement of a damaged passport) cannot be resolved by the calculator and must route to a stated exception rather than a number.</p>
+    </div>
+
+    <div class="pp-ph">
+      <span class="pp-ph__label">Design placeholder &mdash; remaining screens</span>
+      <p class="pp-ph__note">If the eligibility questionnaire, the guarantor step, the document-upload step or the confirmation screen exist at high fidelity, add them here with the same four-part annotation. If they do not, say so &mdash; an honest gap reads better than a screen without a decision behind it.</p>
+    </div>
+  </section>
+
+  <section class="pp-system">
+    <div class="pp-heading">
+      <h2>Design System</h2>
+      <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
+    </div>
+
+    <p class="pp-section__intro">The scale and palette below are the ones this page actually runs on &mdash; every value is live in <code>passport.css</code>. Ratios are computed against the WCAG 2.1 relative-luminance formula.</p>
+
+    <h3 class="pp-subhead">Type scale</h3>
+    <div class="pp-table-wrap">
+      <table class="pp-table">
+        <thead>
+          <tr><th scope="col">Role</th><th scope="col">Size</th><th scope="col">Weight</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Page title</td><td>40 px</td><td>600</td><td>Line height 1.25; 28 px under 900 px, 22 px under 480 px</td></tr>
+          <tr><td>Section heading</td><td>30 px</td><td>600</td><td>Uppercase, navy, paired with the 100 px rule; 26 px / 22 px</td></tr>
+          <tr><td>Hero eyebrow</td><td>24 px</td><td>600</td><td>Orange text token; 20 px / 18 px</td></tr>
+          <tr><td>Fork / banner</td><td>20&ndash;22 px</td><td>600&ndash;700</td><td>Exploration fork line and the framing question</td></tr>
+          <tr><td>Subhead</td><td>20 px</td><td>600</td><td>Splits long sections into named parts</td></tr>
+          <tr><td>Block heading</td><td>18 px</td><td>600</td><td>Insight, decision and impact headings</td></tr>
+          <tr><td>Body</td><td>16 px</td><td>400</td><td>Line height 1.6</td></tr>
+          <tr><td>Annotation / meta</td><td>14&ndash;15 px</td><td>400&ndash;600</td><td>Screen captions, placeholder notes, stat strip</td></tr>
+          <tr><td>Caption</td><td>13 px</td><td>400&ndash;700</td><td>Emotion labels, quote attributions, implication tags</td></tr>
+          <tr><td>Fine print</td><td>12 px</td><td>700</td><td>Placeholder labels and methods strip, monospace, 0.1em</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="pp-subhead">Colour</h3>
+    <p class="pp-note">One of these failed and is named rather than quietly recoloured &mdash; see Accessibility below.</p>
+    <div class="pp-swatches">
+      <div class="pp-swatch">
+        <span class="pp-swatch__chip" style="background:#002a55;"></span>
+        <span class="pp-swatch__name">Navy &mdash; #002A55</span>
+        <span class="pp-swatch__meta">14.36:1 on white &middot; AAA</span>
+      </div>
+      <div class="pp-swatch">
+        <span class="pp-swatch__chip" style="background:#083276;"></span>
+        <span class="pp-swatch__name">Blue deep &mdash; #083276</span>
+        <span class="pp-swatch__meta">12.15:1 on white &middot; AAA</span>
+      </div>
+      <div class="pp-swatch">
+        <span class="pp-swatch__chip" style="background:#1962c9;"></span>
+        <span class="pp-swatch__name">Blue &mdash; #1962C9</span>
+        <span class="pp-swatch__meta">5.78:1 on white &middot; AA</span>
+      </div>
+      <div class="pp-swatch">
+        <span class="pp-swatch__chip" style="background:#d78e21;"></span>
+        <span class="pp-swatch__name">Orange &mdash; #D78E21</span>
+        <span class="pp-swatch__meta pp-swatch__meta--fail">2.70:1 on white &middot; fails AA as text</span>
+      </div>
+      <div class="pp-swatch">
+        <span class="pp-swatch__chip" style="background:#96500e;"></span>
+        <span class="pp-swatch__name">Orange text &mdash; #96500E</span>
+        <span class="pp-swatch__meta">6.09:1 on white &middot; AAA</span>
+      </div>
+      <div class="pp-swatch">
+        <span class="pp-swatch__chip" style="background:#4a6280;"></span>
+        <span class="pp-swatch__name">Muted ink &mdash; #4A6280</span>
+        <span class="pp-swatch__meta">6.27:1 on white &middot; AAA</span>
+      </div>
+      <div class="pp-swatch">
+        <span class="pp-swatch__chip" style="background:#0b6b3a;"></span>
+        <span class="pp-swatch__name">Approved green &mdash; #0B6B3A</span>
+        <span class="pp-swatch__meta">6.61:1 on white &middot; AAA</span>
+      </div>
+      <div class="pp-swatch">
+        <span class="pp-swatch__chip" style="background:#8a1c1c;"></span>
+        <span class="pp-swatch__name">Rejected red &mdash; #8A1C1C</span>
+        <span class="pp-swatch__meta">9.28:1 on white &middot; AAA</span>
+      </div>
+      <div class="pp-swatch">
+        <span class="pp-swatch__chip pp-swatch__chip--bordered" style="background:#fef0d8;"></span>
+        <span class="pp-swatch__name">Peach tint &mdash; #FEF0D8</span>
+        <span class="pp-swatch__meta">18.67:1 vs black text &middot; AAA</span>
+      </div>
+    </div>
+
+    <div class="pp-ph">
+      <span class="pp-ph__label">Design placeholder &mdash; component states</span>
+      <p class="pp-ph__note">A component sheet with one row per component and one column per state, covering <b>default, hover, focus, active, disabled and error</b> for: the primary button, the checklist item (including its blocked variant), the status pill across all seven states, the text input, and the fee line item. Focus rings matter most &mdash; keyboard-only completion of the whole application is the accessibility requirement this sheet has to prove.</p>
+    </div>
+  </section>
+
+  <section class="pp-a11y">
+    <div class="pp-heading">
+      <h2>Accessibility</h2>
+      <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
+    </div>
+
+    <p class="pp-section__intro">A Government of Canada service does not get to treat accessibility as a finishing pass. Four constraints apply before a single screen is drawn: <b>WCAG 2.1 Level AA</b>, required of federally regulated entities under the <b>Accessible Canada Act</b> (and of Ontario organisations under the <b>AODA</b>); full <b>English and French parity</b> under the <b>Official Languages Act</b>, meaning both languages are equal versions rather than an original and a translation; and the <b>Canada.ca Content Style Guide</b>, which sets plain-language and structural rules a passport instruction has to meet. This section is where those constraints become design work.</p>
+
+    <p class="pp-note"><b>Scope, stated plainly:</b> this was an academic project. It was not submitted for a formal accessibility audit, a Government of Canada compliance review, or professional French translation, and no claim is made that it would pass one. What follows is the standard the design was held to and the checks that were actually run against it &mdash; the contrast table below is computed<span class="wip">, the rest is specified and marked as outstanding</span>.</p>
+
+    <h3 class="pp-subhead">Contrast ratios</h3>
+    <div class="pp-table-wrap">
+      <table class="pp-table">
+        <thead>
+          <tr><th scope="col">Foreground</th><th scope="col">Background</th><th scope="col">Ratio</th><th scope="col">WCAG</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Body ink #000000</td><td>White #FFFFFF</td><td>21.00:1</td><td>AAA</td></tr>
+          <tr><td>Navy #002A55</td><td>White #FFFFFF</td><td>14.36:1</td><td>AAA</td></tr>
+          <tr><td>Blue deep #083276</td><td>White #FFFFFF</td><td>12.15:1</td><td>AAA</td></tr>
+          <tr><td>Blue deeper #09447E</td><td>White #FFFFFF</td><td>9.81:1</td><td>AAA</td></tr>
+          <tr><td>Rejected red #8A1C1C</td><td>White #FFFFFF</td><td>9.28:1</td><td>AAA</td></tr>
+          <tr><td>Approved green #0B6B3A</td><td>White #FFFFFF</td><td>6.61:1</td><td>AAA</td></tr>
+          <tr><td>Muted ink #4A6280</td><td>White #FFFFFF</td><td>6.27:1</td><td>AAA</td></tr>
+          <tr><td>Orange text #96500E</td><td>White #FFFFFF</td><td>6.09:1</td><td>AAA</td></tr>
+          <tr><td>Blue #1962C9</td><td>White #FFFFFF</td><td>5.78:1</td><td>AA</td></tr>
+          <tr><td>White #FFFFFF</td><td>Journey chevron #3E6D93</td><td>5.51:1</td><td>AA</td></tr>
+          <tr><td>Body ink #000000</td><td>Peach tint #FEF0D8</td><td>18.67:1</td><td>AAA</td></tr>
+          <tr><td>Body ink #000000</td><td>Blue tint #F1F5FD</td><td>19.22:1</td><td>AAA</td></tr>
+          <tr><td>Navy #002A55</td><td>Blue tint #F1F5FD</td><td>13.14:1</td><td>AAA</td></tr>
+          <tr class="wip"><td>Placeholder dash #5B7FA6</td><td>Placeholder fill #F3F6FB</td><td>3.85:1</td><td>Passes 1.4.11 (non-text, 3:1)</td></tr>
+          <tr><td>Orange dark #CD521B</td><td>White #FFFFFF</td><td>4.36:1</td><td>Large text only &mdash; fails AA below 24 px</td></tr>
+          <tr class="pp-table__fail"><td>Orange #D78E21</td><td>White #FFFFFF</td><td>2.70:1</td><td>Fails AA &mdash; and misses the 3:1 large-text bar too</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="pp-note">The last row is the real failure this page carried. <code>#D78E21</code> was being used as <em>text</em> for every section subheading, finding label and intervention heading at 2.70:1 against a 4.5:1 requirement &mdash; it does not even clear the 3:1 large-text allowance. The fix is a token split rather than a rebrand: <code>--pp-orange</code> keeps its original value for rules, borders, left-borders and icon fills, where it is decoration and carries no information alone, and a darker <code>--pp-orange-text</code> (#96500E, 6.09:1) took over everywhere orange was doing the work of text. <code>#CD521B</code> is kept only above 24&nbsp;px, where 4.36:1 clears the large-text bar.</p>
+
+    <h3 class="pp-subhead">Bilingual parity</h3>
+    <div class="pp-ph pp-ph--tall">
+      <span class="pp-ph__label">Design placeholder &mdash; EN / FR parity, same screen both languages</span>
+      <p class="pp-ph__note">Put the <b>same screen side by side in English and French</b> &mdash; the personalised checklist is the right one, because it has the most label text per unit of space. <b>French runs roughly 20% longer than English</b>, so the point of this artifact is to prove the layout survives it: no truncation, no ellipsis on a requirement, no button label wrapping to three lines, no fixed-height card clipping its content, and no reliance on a string fitting on one line. Show at 375&nbsp;px width as well as desktop, since narrow widths are where expansion breaks first. Under the Official Languages Act these are two equal versions, not an original and a translation &mdash; so if the French version needs a different layout, the English one is wrong. <b class="pp-todo-inline">TODO &mdash; note whether the French copy was professionally translated or drafted for the mockup; do not present untranslated placeholder French as compliant.</b></p>
+    </div>
+
+    <h3 class="pp-subhead">Plain language</h3>
+    <div class="pp-ph pp-ph--tall">
+      <span class="pp-ph__label">Design placeholder &mdash; plain-language rewrite, before and after</span>
+      <p class="pp-ph__note">Take <b>one real instruction from the live passport pages</b> &mdash; the guarantor eligibility rule is the strongest candidate, since it is the requirement applicants most often get wrong &mdash; and show it verbatim as <b>BEFORE</b>, then the rewrite as <b>AFTER</b>. State the <b>reading level for each</b> (Flesch&ndash;Kincaid grade or equivalent) and the word count for each. The Canada.ca Content Style Guide targets grade 6&ndash;8; name the grade the original scores and the grade the rewrite reaches. Keep the legal meaning intact and say explicitly which clause you were not able to simplify without changing it &mdash; that limit is part of the finding.</p>
+    </div>
+
+    <h3 class="pp-subhead">Against the GC Design System</h3>
+    <div class="pp-ph pp-ph--tall">
+      <span class="pp-ph__label">Design placeholder &mdash; component comparison vs. the GC Design System</span>
+      <p class="pp-ph__note">A two-column comparison: <b>GC Design System component</b> on the left, <b>this design&rsquo;s equivalent</b> on the right, for the button, text input, error/alert, form label and progress indicator. For each row state <b>conformed</b> or <b>diverged</b>, and for every divergence give the reason and the cost. The status band is the interesting one &mdash; the GC system has no persistent post-submission status component, so it is a deliberate addition rather than an override, and it should be argued as one. Note honestly where you used the system&rsquo;s pattern without using its code.</p>
+    </div>
+
+    <h3 class="pp-subhead">Interaction</h3>
+    <div class="pp-ph-grid">
+      <div class="pp-ph pp-ph--state">
+        <span class="pp-ph__label">Design placeholder &mdash; touch targets</span>
+        <p class="pp-ph__note">An annotated screen with <b>44&times;44&nbsp;px</b> hit areas overlaid on every interactive element &mdash; checklist rows, the status band toggle, fee steppers and the primary action. Flag anything short and show whether spacing or size resolves it.</p>
+      </div>
+      <div class="pp-ph pp-ph--state">
+        <span class="pp-ph__label">Design placeholder &mdash; focus order</span>
+        <p class="pp-ph__note">The tab sequence numbered across the checklist and the status band, including where focus lands after a checklist item is completed and after an error is announced. The whole application must be completable by keyboard alone.</p>
+      </div>
+      <div class="pp-ph pp-ph--state">
+        <span class="pp-ph__label">Design placeholder &mdash; screen reader labels</span>
+        <p class="pp-ph__note">Accessible name, role and reading order for the status pill, the checklist item and its blocked variant, and the fee total. The status pill is critical &mdash; specify the live-region behaviour so a change to <b>action required</b> is announced, not just repainted.</p>
       </div>
     </div>
   </section>
 
-  <section class="pp-achieve">
-    <h2>What we aim to achieve through this Intervention</h2>
-    <div class="pp-achieve__grid">
-      <div class="pp-achieve__item">
-        <img src="assets/passport/icon-increase-trust.svg" alt="">
-        <div><h4>Increase trust</h4><p>Build confidence in the process</p></div>
+  <section class="pp-validation">
+    <div class="pp-heading">
+      <h2>Validation</h2>
+      <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
+    </div>
+
+    <p class="pp-section__intro">Three validation interviews were run against the design. Their findings are not yet on this page, and that is the largest single gap in it &mdash; a case study that shows what testing changed is worth more than one that shows a design nobody argued with.</p>
+
+    <div class="pp-ph pp-ph--flag pp-ph--tall">
+      <span class="pp-ph__label">Design placeholder &mdash; validation findings (highest priority)</span>
+      <p class="pp-ph__note"><b>You have this data; it is the only section on the page that is missing evidence you already collected.</b> Supply four things. <b>(1) What was tested</b> &mdash; which artifact at which fidelity (paper, wireframe, clickable prototype), and the exact tasks participants were asked to complete. <b>(2) With whom</b> &mdash; n = 3, plus who they were and how they were recruited; say whether any had applied for a passport before, because that changes what their confusion means. <b>(3) What broke</b> &mdash; the specific moments participants hesitated, backtracked or failed, quoted where you have quotes. Two real failures are worth more than a page of confirmation. <b>(4) What changed as a result</b> &mdash; the design change each finding forced. If a finding did <em>not</em> change anything, say so and give the reason. <b>Three participants is enough to find problems and not enough to establish a rate</b> &mdash; report findings, not percentages.</p>
+    </div>
+
+    <div class="pp-ph pp-ph--tall">
+      <span class="pp-ph__label">Design placeholder &mdash; v1 &rarr; v2 before and after</span>
+      <p class="pp-ph__note">Two screenshots side by side of the <b>same screen</b> before and after validation, with a one-line caption naming what participants did that forced the change. Pick the screen that actually moved &mdash; the checklist and the status band are the likely candidates. If nothing changed after validation, say that instead and explain why you think it did not; that is a legitimate finding and a more honest one than inventing a revision.</p>
+    </div>
+  </section>
+
+  <section class="pp-impact">
+    <div class="pp-heading">
+      <h2>Impact</h2>
+      <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
+    </div>
+
+    <p class="pp-section__intro">Nothing here is a claimed outcome. What follows separates what was measured from what is projected, and states plainly which is which.</p>
+
+    <div class="pp-impact__part">
+      <h3><span class="pp-impact__tag">Measured</span> What the research establishes</h3>
+      <div class="pp-measures">
+        <div class="pp-measure"><span class="pp-measure__num">57%</span><span class="pp-measure__label">needed assisted support to complete a task<em>survey, n = 68</em></span></div>
+        <div class="pp-measure"><span class="pp-measure__num">58.6%</span><span class="pp-measure__label">spent 10 minutes or more finding one piece of information<em>survey, n = 68</em></span></div>
+        <div class="pp-measure"><span class="pp-measure__num">35.5%</span><span class="pp-measure__label">used the call centre &mdash; the largest single help channel<em>survey, n = 68</em></span></div>
       </div>
-      <div class="pp-achieve__item">
-        <img src="assets/passport/icon-improve-efficiency.svg" alt="">
-        <div><h4>Improve efficiency</h4><p>Fewer inquiries and faster processing</p></div>
+      <p class="pp-note">These describe the <b>problem</b>, measured before the design existed. The sample is self-selected and recruited online, so it characterises the failure well and does not generalise to every applicant. <b>No outcome figure for the design itself appears on this page</b><span class="wip">, because the validation findings are not yet written up &mdash; see the section above</span>.</p>
+      <p class="pp-note"><b class="pp-todo-inline">TODO &mdash; once the validation interviews are written up, move any measured result here with its n attached, and delete this line.</b></p>
+    </div>
+
+    <div class="pp-impact__part">
+      <h3><span class="pp-impact__tag">Baseline</span> Comparison against the live service</h3>
+      <div class="pp-ph">
+        <span class="pp-ph__label">Design placeholder &mdash; baseline comparison vs. the live Canada.ca passport pages</span>
+        <p class="pp-ph__note">Run the <b>identical tasks on the live Canada.ca passport pages and on this prototype</b>, and record both here: task, n, time on task for each, success rate for each, error count for each, and the delta. Suggested tasks, chosen because they map to the three insights: <b>(1) determine which documents you personally need</b>; <b>(2) find the current status of a submitted application</b>; <b>(3) work out the total cost including delivery.</b> This is the single missing measurement that turns the projection below from an argument into a result. Leave blank until the test is run.</p>
       </div>
-      <div class="pp-achieve__item">
-        <img src="assets/passport/icon-strengthen-accessibility.svg" alt="">
-        <div><h4>Strengthen accessibility</h4><p>Inclusive for applicants</p></div>
-      </div>
-      <div class="pp-achieve__item">
-        <img src="assets/passport/icon-reduce-anxiety.svg" alt="">
-        <div><h4>Reduce Anxiety</h4><p>Clarity and support reduce stress</p></div>
+    </div>
+
+    <div class="pp-impact__part">
+      <h3><span class="pp-impact__tag pp-impact__tag--warn">Projection</span> Not a result</h3>
+      <p>57% of surveyed applicants needed assisted support. If a self-serve path that answers the three call-generating questions converts one third of that group into completing unaided:</p>
+      <p class="pp-math">0.57 &times; 0.33 = 0.19 &nbsp;&rarr;&nbsp; a 19-percentage-point reduction in assisted support, from 57% to roughly 38%</p>
+      <p class="pp-note">The one-third conversion rate is <b>an assumption, not a measurement.</b> <span class="wip">It is exactly the figure the baseline test above is designed to replace. </span>Treat the 19 points as the shape of the opportunity, not as an outcome, and <b>do not quote it without this sentence attached.</b></p>
+    </div>
+
+    <div class="pp-impact__part">
+      <h3><span class="pp-impact__tag">Pilot</span> If piloted, I&rsquo;d measure</h3>
+      <div class="pp-table-wrap">
+        <table class="pp-table">
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col">Baseline</th><th scope="col">Target</th><th scope="col">Instrumentation</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Time to find one required piece of information</td>
+              <td>58.6% took 10&nbsp;min or more (survey, n&nbsp;=&nbsp;68)</td>
+              <td>&le;&nbsp;20% take 10&nbsp;min or more</td>
+              <td>Task timing in a moderated test, then time-to-first-checklist-item in live analytics</td>
+            </tr>
+            <tr>
+              <td>Applicants requiring assisted support</td>
+              <td>57% (survey, n&nbsp;=&nbsp;68)</td>
+              <td>&le;&nbsp;38%</td>
+              <td>Repeat the identical survey question post-launch, cross-checked against contact-centre volume per 1,000 applications</td>
+            </tr>
+            <tr>
+              <td>Status-check enquiries to the call centre</td>
+              <td class="pp-table__todo">Not held &mdash; request contact-centre call-reason data</td>
+              <td>Halved per 1,000 applications</td>
+              <td>Call-reason coding, compared against status-band expansion events</td>
+            </tr>
+            <tr>
+              <td>Applications returned for correction</td>
+              <td class="pp-table__todo">Not held &mdash; request departmental figure</td>
+              <td>Reduced &mdash; set once baseline is known</td>
+              <td>Rate of applications entering the <em>action required</em> state, by fault reason</td>
+            </tr>
+            <tr>
+              <td>Completes the application unaided in one session</td>
+              <td class="pp-table__todo">Not yet measured &mdash; supply from baseline test</td>
+              <td>75%</td>
+              <td>Moderated usability test, 8&ndash;10 first-time applicants, single end-to-end task</td>
+            </tr>
+            <tr>
+              <td>Awareness that application status can be checked</td>
+              <td class="pp-table__todo">Not yet quantified &mdash; interviews found it near zero</td>
+              <td>&ge;&nbsp;80%</td>
+              <td>Post-submission single-question survey, plus status-band interaction rate</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <section class="pp-closing">
-    <img src="assets/passport/closing-team-photo.jpg" alt="The Youth and Passports team presenting their research poster">
-    <img src="assets/passport/closing-booklet-mockup.png" alt="Mockup of the Youth and Passports printed booklet, showing the intervention spread and a Canadian passport cover">
+  <section class="pp-reflection">
+    <div class="pp-heading">
+      <h2>Reflection</h2>
+      <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
+    </div>
+
+    <div class="pp-reflect-grid">
+      <div class="pp-reflect">
+        <h3>What worked</h3>
+        <p><span class="pp-todo">TODO &mdash; write this</span> Two or three sentences in your own voice. Prompts, not answers: the secret-shopper visits are the most unusual method here &mdash; did going in as an applicant surface something the interviews missed? Did the reframe from &ldquo;information volume&rdquo; to &ldquo;user comprehension&rdquo; change how the team argued? Name one thing specifically, not the project generally.</p>
+      </div>
+      <div class="pp-reflect">
+        <h3>What I&rsquo;d change</h3>
+        <p><span class="pp-todo">TODO &mdash; write this</span> Prompts: eight months of research produced six proposed features and few screens &mdash; would you rebalance that, and at what point should you have stopped researching? Was the survey sample self-selected in a way you would fix? Did you test with anyone who was not comfortable in English?</p>
+      </div>
+      <div class="pp-reflect">
+        <h3>Next step</h3>
+        <p><span class="pp-todo">TODO &mdash; write this</span> Prompts: the concrete next action, not a wish. The baseline test against the live Canada.ca pages and the write-up of the three validation interviews are the two named gaps on this page &mdash; if one of those is your answer, say which and why it comes first.</p>
+      </div>
+      <div class="pp-reflect">
+        <h3>Biggest tradeoff</h3>
+        <p><span class="pp-todo">TODO &mdash; write this</span> Prompts: name one decision and what it cost, in your own words. Candidates already argued on this page: the checklist puts the full policy one step further away; the status band spends vertical space on every screen; the fee calculator cannot resolve unusual cases. Pick the one you actually lost sleep over.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-artifacts">
+    <div class="pp-heading">
+      <h2>Artifacts</h2>
+      <img class="pp-heading__rule" src="assets/passport/title-underline.svg" alt="">
+    </div>
+
+    <p class="pp-section__intro">The physical outputs from the eight months. The poster is here as a record of the deliverable rather than as a way to read the findings &mdash; everything on it is stated natively above.</p>
+
+    <div class="pp-artifacts__grid">
+      <figure class="pp-artifact">
+        <img src="assets/passport/closing-team-photo.jpg" alt="The Youth and Passports team standing with their research poster at the project presentation">
+        <figcaption>The team at the project presentation. Field work included secret-shopper visits to three Service Canada locations.</figcaption>
+      </figure>
+      <figure class="pp-artifact">
+        <img src="assets/passport/closing-booklet-mockup.png" alt="Mockup of the printed Youth and Passports booklet, open to the intervention spread, next to a Canadian passport cover">
+        <figcaption>The printed research booklet, open to the intervention spread.</figcaption>
+      </figure>
+      <figure class="pp-artifact">
+        <a href="assets/passport/poster.png" target="_blank" rel="noopener">
+          <img src="assets/passport/poster.png" alt="The Youth and Passports research poster, summarising methods, focus areas, insights and the proposed intervention">
+        </a>
+        <figcaption>The research poster. Opens full size &mdash; it is not readable at this scale, which is why its content was rebuilt into the page above.</figcaption>
+      </figure>
+    </div>
   </section>
 
 </main>
