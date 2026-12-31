@@ -1,0 +1,3 @@
+/* everything the scene needs starts downloading at once, side by side */
+window.threeFile = import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'); window.threeFile.catch(() => {});
+window.deskFile = (async () => { for (let go = 0; ; go++) try { const r = await fetch('hero/desk.json'); if (!r.ok) throw r.status; const t = atob((await r.json()).shapes), b = new Uint8Array(t.length); for (let i = 0; i < b.length; i++) b[i] = t.charCodeAt(i); return await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); } catch (e) { if (go > 1) throw e; } })(); window.deskFile.catch(() => {});

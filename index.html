@@ -15,17 +15,16 @@
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&f[]=satoshi@400,500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.160.1/build/three.module.js",
-    "three/addons/": "https://unpkg.com/three@0.160.1/examples/jsm/"
-  }
-}
-</script>
 <link rel="stylesheet" href="wip.css">
+<!-- 3D desk hero -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="hero/desk.webp" media="(min-aspect-ratio: 1001/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="hero/desk-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400;500;600&family=Quicksand:wght@700&display=swap">
+<link rel="stylesheet" href="hero/hero.css">
+<script src="hero/loader.js"></script>
 </head>
-<body>
+<body class="has-hero">
 
 <header class="nav">
   <svg class="nav__logo nav__logo--mark" viewBox="0 0 32.9357 39.9509" fill="none" role="img" aria-label="Adarsh Augustine" xmlns="http://www.w3.org/2000/svg">
@@ -72,29 +71,46 @@
   </nav>
 </header>
 
-<section class="hero">
-  <div class="hero3d-wrap">
-    <div class="hero3d" id="hero3d" role="img" aria-label="Interactive 3D illustration of Adarsh at his desk, illustrating and designing. The laptop, journal, folder, phone, plant and Adarsh himself can all be clicked to explore the site."></div>
-    <p class="hero3d__hint" id="hero3dHint" aria-live="polite">Drag to look around — the laptop, journal, folder, phone and plant are all interactive.</p>
-    <img class="hero3d__fallback" src="assets/hero-desk-v2.png" alt="Illustration of Adarsh at his desk, illustrating and designing">
-    <noscript><style>.hero3d, .hero3d__hint { display: none; } .hero3d__fallback { display: block !important; }</style></noscript>
-  </div>
-  <script>
-    window.__hero3dFallbackTimer = setTimeout(function () {
-      var wrap = document.querySelector('.hero3d-wrap');
-      if (wrap) wrap.classList.add('is-fallback');
-    }, 3000);
-  </script>
+<!-- ===== 3D desk hero: start ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a9c6cd"/><stop offset="1" stop-color="#f3e3c8"/></linearGradient>
+ <linearGradient id="lawn" x2="0" y2="1"><stop stop-color="#8fa468"/><stop offset="1" stop-color="#5f7a4c"/></linearGradient>
+ <linearGradient id="lf" x2="1" y2="1"><stop stop-color="#7f9c5c"/><stop offset="1" stop-color="#46633b"/></linearGradient>
+ <linearGradient id="lf2" x2="1" y2="1"><stop stop-color="#a5bb78"/><stop offset="1" stop-color="#6b8a51"/></linearGradient>
+ <linearGradient id="book" x2="1" y2="1"><stop stop-color="#35588f"/><stop offset="1" stop-color="#1f3a68"/></linearGradient>
+ <symbol id="s1" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><path fill="url(#sky)" d="M0 0h300v200H0z"/><circle cx="232" cy="48" r="17" fill="#fdf0d2"/><path fill="#a7b9a0" d="M0 118C40 78 74 84 112 108c30-34 74-46 112-12 26-16 52-14 76 4v70H0z"/><path fill="#7f9a76" d="M0 134c50-26 90-10 130-2 60-26 120-20 170-4v50H0z"/><path fill="#d8c3a4" d="M66 92h96v52H66z"/><path fill="#b89c7b" d="M162 104h72v40h-72z"/><path fill="#8b7259" d="M60 86h108v8H60zM162 99h78v7h-78z"/><g fill="#5f7c8c"><path d="M76 102h12v14H76zM96 102h12v14H96zM116 102h12v14h-12zM136 102h12v14h-12zM76 122h12v14H76zM96 122h12v14H96zM136 122h12v14h-12zM172 114h54v14h-54z"/></g><path fill="#3f5563" d="M116 122h12v22h-12z"/><path fill="url(#lawn)" d="M0 144h300v56H0z"/><path fill="#ead9b8" d="M116 144h12c6 22 24 40 58 56H78c26-16 36-34 38-56z"/><g fill="#56703f"><circle cx="38" cy="132" r="20"/><circle cx="262" cy="130" r="22"/><circle cx="284" cy="142" r="16"/></g></symbol>
+ <symbol id="s2" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><path fill="#f3dfb4" d="M0 0h300v200H0z"/><circle cx="196" cy="70" r="40" fill="#f9ecd0"/><path fill="url(#lf2)" d="M196 204C190 130 214 74 270 48c14 66-8 122-74 156z"/><path fill="url(#lf)" d="M150 206C100 170 82 112 104 44c58 34 76 94 46 162z"/><path fill="url(#lf2)" d="M118 206C62 204 26 172 12 112c62 6 98 38 106 94z"/><path fill="url(#lf)" d="M160 206c10-52 46-84 122-90-6 58-46 92-122 90z"/><g fill="none" stroke="#e8efcf" stroke-width="2" opacity=".6"><path d="M148 200C136 142 122 96 108 56M112 200C82 168 50 138 22 120M170 200c28-34 60-58 104-78M200 196c10-54 32-98 66-138"/></g></symbol>
+ <symbol id="s3" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><path fill="#e6d3c3" d="M0 0h300v200H0z"/><path fill="#d3bba8" d="M0 150 300 96v104H0z"/><g transform="rotate(9 150 100)"><rect x="101" y="24" width="112" height="158" rx="9" fill="#7f604c" opacity=".3"/><rect x="96" y="16" width="112" height="158" rx="9" fill="#f7efe2"/><rect x="92" y="14" width="112" height="158" rx="9" fill="url(#book)"/><path d="M100 14v158" stroke="#17305a" stroke-width="3"/><g fill="none" stroke="#ecd08e" stroke-width="3"><circle cx="151" cy="86" r="28"/><ellipse cx="151" cy="86" rx="12" ry="28"/><path d="M123 86h56M127 71h48M127 101h48"/></g><path stroke="#ecd08e" stroke-width="5" stroke-linecap="round" d="M129 38h44M137 138h28"/></g></symbol>
+</defs></svg>
 
-  <svg class="hero__title" viewBox="0 0 760 150" aria-label="Hi, I'm Adarsh">
-    <path id="titleCurve" d="M 20,120 Q 380,30 740,120" fill="none" />
-    <text text-anchor="middle">
-      <textPath href="#titleCurve" startOffset="50%">Hi, I&#8217;m Adarsh</textPath>
-    </text>
-  </svg>
-  <p class="hero__subtitle">I'm a UX designer and illustrator based in Canada,<br>I design clarity into complicated systems.</p>
-  <a href="about.html" class="btn btn--cta">Get to know me</a>
-</section>
+<div id="top">
+  <div id="stage"><picture><source media="(max-aspect-ratio: 1/1)" srcset="hero/desk-tall.webp"><img id="still" src="hero/desk.webp" alt=""></picture><canvas id="c" role="img" aria-label=""></canvas><p id="msg" role="status"></p></div>
+  <svg class="leafs fade" style="left:-3.4vw;bottom:-3vh" viewBox="0 0 240 420" aria-hidden="true"><g><path fill="url(#lf2)" d="M20 190C60 90 110 40 172 22 176 100 130 170 20 190z"/><path fill="url(#lf)" d="M30 214c70-34 150-16 206 58-80 26-160 6-206-58z"/><path fill="url(#lf)" d="M34 236c70 30 116 90 110 174C70 380 30 320 34 236z"/><path stroke="#54703f" stroke-width="8" d="M-10 330C20 280 26 230 30 180" fill="none"/></g></svg>
+  <svg class="leafs fade" style="right:-4vw;bottom:-9vh;scale:-1 1;width:min(10vw,165px)" viewBox="0 0 240 420" aria-hidden="true"><path fill="url(#lf2)" d="M20 170C70 70 120 40 192 42 190 120 130 180 20 170z"/><path fill="url(#lf)" d="M20 200c80-24 150 6 190 88-90 12-160-12-190-88z"/><path fill="url(#lf2)" d="M24 240c70 40 100 100 80 178-70-36-94-98-80-178z"/></svg>
+  <div id="marks" aria-hidden="true"><svg viewBox="0 -170 1022 170" fill="none" stroke="#2c2626" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0 24)"><path id="trail" stroke-width="1.7" stroke-dasharray="9 7" d="M843-117C812-134 778-134 742-108 690-68 660-58 620-66 566-76 530-128 462-128 404-128 366-94 361-38"/><path stroke-width="1.9" d="M353-46l8 12 9-11"/>
+    <g id="fly"><g transform="rotate(14) scale(1.12)"><g id="wl"><path fill="#f0a468" stroke-width="1.8" d="M0 2C-22-30-30-6-18 4c-12 6-6 24 4 20C-6 22-1 12 0 2z"/><path stroke-width="1" d="M-3-2-16-10M-4 6-12 16"/></g><g id="wr"><path fill="#f5b67e" stroke-width="1.8" d="M0 2C22-30 30-6 18 4c12 6 6 24-4 20C6 22 1 12 0 2z"/><path stroke-width="1" d="M3-2 16-10M4 6 12 16"/></g><path stroke-width="3" d="M0-6V14"/><path stroke-width="1.2" d="M0-7c-1-6-4-9-8-10M0-7c1-6 4-9 8-10"/></g></g>
+    </g><g stroke-width="2.6" transform="translate(1712 66) scale(-1 1)"><path d="M951 128c-4-10-4-20 1-29 5 9 5 19-1 29zM963 133c3-11 10-20 20-26-2 12-9 21-20 26zM972 141c7-7 16-11 26-10-6 8-16 12-26 10z"/></g></svg></div>
+
+  <header>
+    <a class="me fade" href="#top"><svg viewBox="0 0 32.9357 39.9509" fill="currentColor" aria-hidden="true"><path d="M32.9357 33.184L22.345 7.881L19.4304 14.7546L30.4994 39.8714L32.9357 33.184Z"/><path d="M0 32.9009L2.484 39.9509L7.3499 27.6626L4.5007 21.1519L0 32.9009Z"/><path d="M17.5215 17.9254L19.8498 23.1086L11.9357 23.1086L9.606 17.9253L17.5215 17.9254Z"/><path d="M18.7157 0L13.0322 0L7.504 14.02L13.0321 14.02L18.7157 0Z"/></svg><span>Adarsh Augustine</span></a>
+    <nav class="pill fade" aria-label="Main"><a class="home" href="#top" aria-current="page">Home</a><a href="#work">Work</a><a href="visual-design.html">Visual Design</a><a href="about.html">About</a><a href="#contact">Contact</a></nav>
+    <div class="links fade"><a href="https://linkedin.com/in/adarsh-augustine-designs" target="_blank" rel="noopener">LinkedIn</a><a class="gh" href="https://github.com/heretic-adarshaugustine" target="_blank" rel="noopener">GitHub</a><a href="https://docs.google.com/document/d/17h42TiYOHcUaAq26e9CIxp-ldGM8yglsutl0dhBler0/edit?usp=sharing" target="_blank" rel="noopener">Résumé</a></div>
+  </header>
+  <button id="zoom" type="button">Back to the desk</button>
+  <div hidden><input id="angle" type="range" min="-180" max="180" value="0" aria-label="Angle"><output id="deg"></output></div>
+
+  <div class="say fade">
+    <p class="trio">Multidisciplinary designer</p>
+    <h1>From first<br> question to<br> final frame<b></b></h1>
+    <p class="lead">Working across UX research, product, graphic and motion design in Canada.</p>
+    <a class="go" href="#work">View My Work<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12.500 1.500 18 7l-5.500 5.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <a class="scroll fade" href="#work"><svg viewBox="0 0 25 38" aria-hidden="true" fill="none" stroke="#2c2626" stroke-width="1.700"><rect x="1" y="1" width="23" height="36" rx="11.500" fill="#fbf1e7"/><path d="M12.500 1v15M1.500 16h22"/><rect x="10.500" y="7" width="4" height="7" rx="2" fill="#2c2626"/></svg>Scroll to explore</a>
+  <div class="shots fade"><a class="pic" href="career-service.html" aria-label="Career Uncertainty"><svg><use href="#s1"/></svg></a><a class="pic" href="ortus-child-care-app.html" aria-label="Ortus"><svg><use href="#s2"/></svg></a><a class="pic" href="youth-passports-case-study.html" aria-label="Youth and Passports"><svg><use href="#s3"/></svg></a><a class="next" href="#work" aria-label="All work"><svg viewBox="0 0 15 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" fill="none" stroke="#2c2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</div>
+<script src="hero/still.js"></script>
+<!-- ===== 3D desk hero: end ===== -->
 
 <section class="works" id="work">
   <h2 class="works__title">Selected Works</h2>
@@ -195,7 +211,7 @@
   </div>
 </section>
 
-<footer class="contact">
+<footer class="contact" id="contact">
   <div class="contact__box">
     <div class="contact__message">
       <img class="contact__icon" src="assets/icon-file-cartoon.png" alt="">
@@ -232,12 +248,8 @@
   </div>
 </footer>
 
-<dialog class="phone-modal" id="phoneModal" aria-label="Android phone screens">
-  <button class="phone-modal__close" type="button" aria-label="Close">&times;</button>
-  <iframe data-src="phone-ui.html" title="Android lock screen and home screen"></iframe>
-</dialog>
 
 <script src="script.js"></script>
-<script type="module" src="hero3d.js"></script>
+<script type="module" src="hero/hero.js"></script>
 </body>
 </html>
